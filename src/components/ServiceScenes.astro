@@ -1,0 +1,96 @@
+---
+// Homepage services as scroll scenes: each service's image stays fixed while its content scrolls over it;
+// when the content ends, the next service's image and content slide in.
+import { Image } from 'astro:assets';
+import { upload } from '../lib/img';
+import type { Block } from '../lib/blocks';
+
+interface Props { rows: Block[] }
+const items = Astro.props.rows.map((r) => {
+  const all: Block[] = r.cols[0].items;
+  const find = (t: string) => all.find((b) => b.t === t);
+  return {
+    title: find('h')?.html as string,
+    img: find('img'),
+    text: String(find('text')?.html ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
+    list: (find('icons')?.items ?? []).map((i: any) => i.title as string),
+    href: String(find('btn')?.href ?? '').replace(/^https?:\/\/(www\.)?maximthermalengg\.com/, ''),
+  };
+});
+const chev = '<svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5L7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
+---
+<div class="scenes">
+  {items.map((s, i) => {
+    const m = upload(s.img?.src);
+    return (
+      <section class="scene" aria-labelledby={`svc-${i}`}>
+        <div class="bg">
+          {m && <Image src={m} alt={s.img?.alt || "Maxim Thermal Engineering"} widths={[800, 1200, 1600]} sizes="(max-width: 899px) 100vw, 60vw" loading={i < 2 ? 'eager' : 'lazy'} />}
+        </div>
+        <div class="container content">
+          <div class="card">
+            <p class="num">{String(i + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}</p>
+            <h3 id={`svc-${i}`}><span set:html={s.title} /></h3>
+            <p class="text" set:html={s.text} />
+            <ul>
+              {s.list.map((l: string) => <li><Fragment set:html={chev} /><span set:html={l} /></li>)}
+            </ul>
+            <a class="btn more" href={s.href || '/inquiry/'}>{s.href ? 'Learn more' : 'Get a Quote'} <svg class="chev" viewBox="0 0 7 11" aria-hidden="true"><path d="M1 1l4.5 4.5L1 10" fill="none" stroke="currentColor" stroke-width="1.6" /></svg></a>
+          </div>
+        </div>
+      </section>
+    );
+  })}
+</div>
+
+<style>
+  .scenes { --vh: calc(100vh - var(--header-h)); }
+  .scene { position: relative; }
+  /* The image pins to the screen for the length of its section. */
+  .bg { position: sticky; top: var(--header-h); height: var(--vh); overflow: hidden; background: #f3f4f6; }
+  .bg :global(img) { position: absolute; right: 3%; top: 50%; width: 58%; height: 86%; object-fit: contain; transform: translateY(-50%); mix-blend-mode: multiply; }
+  .bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #f3f4f6 0%, rgba(243,244,246,.85) 34%, rgba(243,244,246,0) 52%); }
+  /* The content scrolls over it, then the section ends and the next image takes over. */
+  .content { position: relative; z-index: 1; margin-top: calc(var(--vh) * -1); padding: 40vh 0 60vh; }
+  .card { width: min(520px, 100%); padding: 36px 36px 32px; background: #fff; box-shadow: 0 20px 50px rgba(0,0,0,.14); border-top: 6px solid var(--red); }
+  .num { margin: 0 0 10px; font-size: 13px; line-height: 20px; font-weight: 800; letter-spacing: 1.5px; color: var(--red); }
+  h3 { margin: 0 0 16px; }
+  h3 span { display: inline-block; padding: 6px 16px; background: var(--red); color: #fff; font-size: 26px; line-height: 32px; font-weight: 900; }
+  .text { font-size: 17px; line-height: 28px; color: #000; margin: 0 0 18px; }
+  ul { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 10px; }
+  li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--ink); }
+  li :global(svg) { flex: none; margin-top: 5px; color: var(--red); }
+  .more { height: 52px; }
+
+  /* Smooth entrance for the content card and the image. Added by the script only. */
+  :global(.js-scenes) .card { opacity: 0; transform: translateY(60px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  :global(.js-scenes) .scene.in .card { opacity: 1; transform: none; }
+  :global(.js-scenes) .bg :global(img) { opacity: 0; transform: translateY(-50%) scale(1.06); transition: opacity 1s ease, transform 1.4s cubic-bezier(.2,.7,.2,1); }
+  :global(.js-scenes) .scene.seen .bg :global(img) { opacity: 1; transform: translateY(-50%) scale(1); }
+
+  @media (max-width: 899px) {
+    .bg :global(img) { right: 5%; top: 6%; width: 90%; height: 42%; transform: none; }
+    :global(.js-scenes) .bg :global(img), :global(.js-scenes) .scene.seen .bg :global(img) { transform: none; }
+    .bg::after { background: linear-gradient(180deg, rgba(243,244,246,0) 40%, #f3f4f6 60%); }
+    .content { padding: 46vh 0 20vh; }
+    .card { padding: 24px 20px; }
+    h3 span { font-size: 22px; line-height: 28px; }
+    .text, li { font-size: 18px; line-height: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js-scenes) .card, :global(.js-scenes) .bg :global(img) { opacity: 1 !important; transition: none; }
+  }
+</style>
+
+<script>
+  const scenes = [...document.querySelectorAll<HTMLElement>('.scene')];
+  if (scenes.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js-scenes');
+    // Image fades in as soon as its section reaches the screen; the card when it is well in view.
+    const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.classList.add('seen'); }), { threshold: 0 });
+    const card = new IntersectionObserver((es) => es.forEach((e) => {
+      e.target.closest('.scene')?.classList.toggle('in', e.isIntersecting);
+    }), { rootMargin: '0px 0px -15% 0px' });
+    scenes.forEach((s) => { seen.observe(s); card.observe(s.querySelector('.card')!); });
+  }
+</script>
