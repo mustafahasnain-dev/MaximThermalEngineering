@@ -1,14 +1,30 @@
 ---
 import PostCard from './PostCard.astro';
 import { posts } from '../data/posts';
+import { guides } from '../data/guides';
+// withGuides: the /blog/ page lists the knowledge-hub guides first, then the heat exchanger articles.
+interface Props { withGuides?: boolean }
+const { withGuides = false } = Astro.props;
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
-<section class="container sec">
+{withGuides && (
+  <section class="container sec" aria-labelledby="bl-guides">
+    <h2 id="bl-guides">Guides</h2>
+    <div class="grid">
+      {guides.map((g) => <PostCard post={{ slug: g.slug, title: g.title, date: fmt(g.date), img: g.img, excerpt: g.description }} href={`/blog/${g.slug}/`} cat={{ label: 'Guides', href: '/blog/' }} />)}
+    </div>
+  </section>
+)}
+<section class="container sec" aria-labelledby={withGuides ? 'bl-hx' : undefined}>
+  {withGuides && <h2 id="bl-hx">Heat exchanger articles</h2>}
   <div class="grid">
     {posts.map((p) => <PostCard post={p} />)}
   </div>
 </section>
 <style>
   .sec { padding: 80px 0 96px; }
+  .sec + .sec { padding-top: 0; }
+  h2 { font-size: 32px; line-height: 40px; font-weight: 800; margin: 0 0 32px; }
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
   @media (max-width: 1023px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 599px) { .grid { grid-template-columns: 1fr; } }

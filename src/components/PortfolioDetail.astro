@@ -11,7 +11,7 @@ interface Props { p: PortfolioItem }
 const { p } = Astro.props;
 const img = upload(p.img);
 ---
-<Layout title={`${p.title} – ${p.subtitle} - Maxim Thermal Engineering`} description={`${p.title} for ${p.client}: ${p.subtitle}. ${p.specs.map((s) => `${s.label} ${s.value}`).join(', ')}.`}>
+<Layout title={[`${p.title} – ${p.subtitle} | Maxim Thermal`, `${p.title} | Maxim Thermal Engineering`, `${p.title} | Maxim Thermal`].find((t) => t.length <= 60) ?? p.title} crumbs={[{ label: 'Home', href: '/' }, { label: 'Projects', href: '/project/' }, { label: p.title }]} description={`${p.title} by Maxim Thermal Engineering for ${p.client}, Pakistan. ${p.summary}`.slice(0, 165)}>
   <TitleSection title="Projects" tag="p" crumbs={[{ label: 'Home', href: '/' }, { label: 'Projects', href: '/project/' }, { label: p.title }]} />
   <article class="container pd">
     <div class="pd-img">

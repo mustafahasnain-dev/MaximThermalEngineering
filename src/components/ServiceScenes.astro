@@ -1,6 +1,6 @@
 ---
-// Homepage services as one pinned stage: the content panel stays fixed on screen while scrolling
-// changes the service. Each change wipes in the next image and swaps the text with a short animation.
+// Homepage services as a split screen: a sticky image on the left changes as the service text
+// blocks on the right scroll past. Content comes from the old site's service rows.
 import { Image } from 'astro:assets';
 import { upload } from '../lib/img';
 import type { Block } from '../lib/blocks';
@@ -19,135 +19,171 @@ const items = Astro.props.rows.map((r) => {
 });
 const n = items.length;
 const pad = (x: number) => String(x).padStart(2, '0');
-const chev = '<svg width="9" height="14" viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5L7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
+const check = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3.2 3.2L12 3.8" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
 ---
-<div class="svc" style={`--n:${n}`}>
-  <div class="stage">
-    <div class="container grid">
-      <div class="texts">
-        {items.map((s, i) => (
-          <article class:list={['txt', { on: i === 0 }]} data-i={i} aria-labelledby={`svc-${i}`}>
-            <p class="num"><b>{pad(i + 1)}</b> / {pad(n)}</p>
-            <h3 id={`svc-${i}`}><span set:html={s.title} /></h3>
-            <p class="text" set:html={s.text} />
-            <ul>
-              {s.list.map((l: string) => <li><Fragment set:html={chev} /><span set:html={l} /></li>)}
-            </ul>
-            <a class="btn more" href={s.href || '/inquiry/'}>{s.href ? 'Learn more' : 'Get a Quote'} <svg class="chev" viewBox="0 0 7 11" aria-hidden="true"><path d="M1 1l4.5 4.5L1 10" fill="none" stroke="currentColor" stroke-width="1.6" /></svg></a>
-          </article>
-        ))}
-      </div>
-      <div class="media">
+<div class="split">
+  <div class="wrap">
+    <!-- Left: sticky image frame (desktop only). -->
+    <div class="frame-col" aria-hidden="true">
+      <div class="frame">
         {items.map((s, i) => {
           const m = upload(s.img?.src);
           return (
             <figure class:list={['pic', { on: i === 0 }]} data-i={i}>
-              {m && <Image src={m} alt={s.img?.alt || 'Maxim Thermal Engineering'} widths={[600, 900, 1200]} sizes="(max-width: 899px) 100vw, 640px" loading={i < 2 ? 'eager' : 'lazy'} />}
+              {m && <Image src={m} alt={s.img?.alt || 'Maxim Thermal Engineering'} widths={[600, 900, 1200]} sizes="45vw" loading={i < 2 ? 'eager' : 'lazy'} />}
             </figure>
           );
         })}
-        <div class="rail" aria-hidden="true">{items.map((_, i) => <span class:list={{ on: i === 0 }}></span>)}</div>
+        <div class="bignum"><span class="roll" style="--a:0">{items.map((_, i) => <b>{pad(i + 1)}</b>)}</span></div>
       </div>
+      <nav class="dots" aria-label="Services">
+        {items.map((_, i) => <button type="button" class:list={{ on: i === 0 }} data-i={i} aria-label={`Service ${i + 1} of ${n}`}></button>)}
+      </nav>
+    </div>
+
+    <!-- Right: one text block per service. -->
+    <div class="blocks">
+      {items.map((s, i) => {
+        const m = upload(s.img?.src);
+        return (
+          <article class:list={['blk', { on: i === 0 }]} data-i={i} id={`service-${i + 1}`} aria-labelledby={`svc-${i}`}>
+            <figure class="mpic">{m && <Image src={m} alt={s.img?.alt || 'Maxim Thermal Engineering'} widths={[600, 900]} sizes="100vw" loading="lazy" />}</figure>
+            <p class="num">{pad(i + 1)} <span>/ {pad(n)}</span></p>
+            <h3 id={`svc-${i}`}><span set:html={s.title} /></h3>
+            <p class="text" set:html={s.text} />
+            <ul>{s.list.map((l: string, k: number) => <li style={`--k:${k}`}><Fragment set:html={check} /><span set:html={l} /></li>)}</ul>
+            <a class="btn more" href={s.href || '/inquiry/'}>{s.href ? 'Learn more' : 'Get a Quote'}<span class="sr-only"> about {s.title.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&')}</span> <svg class="chev" viewBox="0 0 7 11" aria-hidden="true"><path d="M1 1l4.5 4.5L1 10" fill="none" stroke="currentColor" stroke-width="1.6" /></svg></a>
+          </article>
+        );
+      })}
     </div>
   </div>
 </div>
 
 <style>
-  .svc { --stage: calc(100vh - var(--header-h)); position: relative; }
-  .stage { background: #f3f4f6; }
-  .grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: center; }
+  .split { background: #f3f4f6; }
+  .wrap { max-width: 1480px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); gap: 72px; }
 
-  .texts, .media { display: grid; }
-  .txt, .pic { grid-area: 1 / 1; }
-  .num { margin: 0 0 12px; font-size: 14px; line-height: 20px; letter-spacing: 1.5px; color: #757575; }
-  .num b { color: var(--red); font-size: 22px; font-weight: 900; }
-  h3 { margin: 0 0 18px; }
-  h3 span { display: inline-block; padding: 6px 18px; background: var(--red); color: #fff; font-size: 30px; line-height: 36px; font-weight: 900; }
-  .text { font-size: 18px; line-height: 29px; color: #000; margin: 0 0 18px; }
-  ul { list-style: none; margin: 0 0 26px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
-  li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 23px; font-weight: 600; color: var(--ink); }
-  li :global(svg) { flex: none; margin-top: 5px; color: var(--red); }
-  .more { height: 52px; }
+  /* Sticky image frame, vertically centred under the header. It lives inside the grid column, so it releases after the last service. */
+  .frame-col { position: sticky; top: calc(var(--header-h) + (100vh - var(--header-h) - 80vh) / 2); height: 80vh; align-self: start; margin: 10vh 0; display: flex; gap: 20px; }
+  .frame { position: relative; flex: 1; border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 30px 70px rgba(0,0,0,.12); }
+  .pic { position: absolute; inset: 0; margin: 0; opacity: 0; clip-path: inset(100% 0 0 0); transition: opacity .7s ease-in-out, clip-path .7s ease-in-out; }
+  .pic.on { opacity: 1; clip-path: inset(0); z-index: 1; }
+  /* Parallax: the image is a little taller than the frame and shifts with --py (set from scroll). */
+  .pic :global(img) { position: absolute; left: 0; top: -6%; width: 100%; height: 112%; object-fit: contain; padding: 32px; transform: translateY(var(--py, 0px)); }
 
-  .media { position: relative; }
-  .pic { margin: 0; overflow: hidden; background: #fff; box-shadow: 0 24px 60px rgba(0,0,0,.12); aspect-ratio: 4 / 3; }
-  .pic :global(img) { width: 100%; height: 100%; object-fit: contain; padding: 24px; }
-  .rail { position: absolute; right: -28px; top: 50%; transform: translateY(-50%); display: grid; gap: 10px; }
-  .rail span { width: 4px; height: 26px; background: #cfd3d9; transition: background-color .3s, height .3s; }
-  .rail span.on { background: var(--red); height: 44px; }
+  /* Big number in the corner; the column of numbers rolls to the active one. */
+  .bignum { position: absolute; left: 24px; bottom: 16px; z-index: 2; height: 110px; overflow: hidden; font-size: 110px; line-height: 110px; font-weight: 900; color: var(--red); opacity: .9; pointer-events: none; }
+  .roll { display: flex; flex-direction: column; transform: translateY(calc(var(--a) * -110px)); transition: transform .7s cubic-bezier(.65,0,.35,1); }
 
-  /* Pinned stage on desktop: the section is tall, the stage sticks, scroll position picks the service. */
-  @media (min-width: 900px) and (min-height: 620px) {
-    .svc { height: calc(var(--stage) * (var(--n) * .6 + 1)); }
-    .stage { position: sticky; top: var(--header-h); height: var(--stage); display: flex; align-items: center; overflow: hidden; }
-    .txt { opacity: 0; visibility: hidden; transform: translateY(40px); transition: opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1), visibility 0s .6s; }
-    .txt.on { opacity: 1; visibility: visible; transform: none; transition: opacity .6s ease .15s, transform .7s cubic-bezier(.2,.7,.2,1) .15s, visibility 0s; }
-    .txt.out { transform: translateY(-40px); }
-    .pic { clip-path: inset(100% 0 0 0); transition: clip-path .9s cubic-bezier(.7,0,.2,1); z-index: 0; }
-    .pic :global(img) { transform: scale(1.12); transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
-    .pic.on { clip-path: inset(0 0 0 0); z-index: 2; }
-    .pic.on :global(img) { transform: scale(1); }
-    .pic.was { clip-path: inset(0 0 0 0); z-index: 1; }
-    .pic.up { clip-path: inset(0 0 100% 0); }
-  }
-  /* Phones and short screens: services simply follow one another. */
-  @media (max-width: 899px), (max-height: 619px) {
-    .stage { padding: 48px 0; }
-    .grid { display: block; }
-    .texts, .media { display: contents; }
-    .rail { display: none; }
-    .pic { margin-bottom: 20px; }
-    .txt { margin-bottom: 56px; }
-    .grid { display: flex; flex-direction: column; }
-    .pic[data-i] { order: calc(var(--o) * 2); }
-    .txt[data-i] { order: calc(var(--o) * 2 + 1); }
-    ul { grid-template-columns: 1fr; }
-    li { font-size: 18px; line-height: 28px; }
+  .dots { display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+  .dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+  .dots button::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #c3c7cd; transition: background-color .3s, transform .3s; }
+  .dots button.on::before { background: var(--red); transform: scale(1.5); }
+  .dots button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+  /* Text blocks: one screen each, vertically centred; inactive ones are faded. */
+  .blk { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 40px 0; opacity: .25; transition: opacity .5s ease; }
+  .blk.on { opacity: 1; }
+  .mpic { display: none; }
+  .num { margin: 0 0 14px; font-size: 22px; font-weight: 900; color: var(--red); letter-spacing: 1px; }
+  .num span { color: #8a8f97; font-size: 15px; font-weight: 700; }
+  h3 { margin: 0 0 22px; transform: translateY(18px); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .blk.on h3 { transform: none; }
+  h3 span { display: inline-block; padding: 8px 20px; background: var(--red); color: #fff; font-size: 34px; line-height: 40px; font-weight: 900; text-transform: uppercase; }
+  .text { margin: 0 0 22px; font-size: 18px; line-height: 30px; color: #000; }
+  ul { list-style: none; margin: 0 0 30px; padding: 0; display: grid; gap: 12px; }
+  li { display: flex; gap: 12px; align-items: flex-start; font-size: 17px; line-height: 24px; font-weight: 600; color: var(--ink);
+       opacity: 0; transform: translateY(10px); transition: opacity .4s ease, transform .4s ease; }
+  .blk.on li { opacity: 1; transform: none; transition-delay: calc(.2s + var(--k) * 80ms); }
+  li :global(svg) { flex: none; margin-top: 5px; color: #fff; background: var(--red); padding: 3px; box-sizing: content-box; border-radius: 50%; }
+  .more { align-self: flex-start; height: 52px; }
+
+  /* Mobile: no sticky split; each service stacks with its own image. */
+  @media (max-width: 767px) {
+    /* Phones: the long stacked list is skipped by the browser until it scrolls near the screen. */
+    .split { content-visibility: auto; contain-intrinsic-size: auto 9000px; }
+    .wrap { display: block; padding: 40px 16px; }
+    .frame-col { display: none; }
+    .blk { min-height: 0; padding: 0 0 56px; opacity: 1; }
+    .mpic { display: block; margin: 0 0 20px; border-radius: 16px; overflow: hidden; background: #fff; aspect-ratio: 4 / 3; opacity: 0; transform: scale(1.06); transition: opacity .7s ease, transform 1s ease; }
+    .mpic :global(img) { width: 100%; height: 100%; object-fit: contain; padding: 16px; }
+    .blk.seen .mpic { opacity: 1; transform: none; }
+    .blk > :not(.mpic) { opacity: 0; transform: translateY(20px); transition: opacity .6s ease .15s, transform .6s ease .15s; }
+    .blk.seen > :not(.mpic) { opacity: 1; transform: none; }
+    h3 { transform: none; }
     h3 span { font-size: 24px; line-height: 30px; }
+    li { opacity: 1; transform: none; font-size: 18px; line-height: 27px; }
   }
+
+  /* Reduced motion: plain fades only. */
   @media (prefers-reduced-motion: reduce) {
-    .txt, .txt.on, .pic, .pic :global(img) { transition: none !important; }
+    .pic, .pic.on { clip-path: none; }
+    .pic :global(img) { transform: none !important; }
+    .roll { transition: none; }
+    h3, li, .blk > *, .mpic { transform: none !important; transition-delay: 0s !important; }
   }
 </style>
 
 <script>
-  const root = document.querySelector<HTMLElement>('.svc');
+  const root = document.querySelector<HTMLElement>('.split');
   if (root) {
-    const txts = [...root.querySelectorAll<HTMLElement>('.txt')];
+    const blocks = [...root.querySelectorAll<HTMLElement>('.blk')];
     const pics = [...root.querySelectorAll<HTMLElement>('.pic')];
-    const dots = [...root.querySelectorAll<HTMLElement>('.rail span')];
-    [...txts, ...pics].forEach((el) => el.style.setProperty('--o', el.dataset.i!));
-    const pinned = matchMedia('(min-width: 900px) and (min-height: 620px)');
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('.dots button')];
+    const roll = root.querySelector<HTMLElement>('.roll')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     let cur = 0;
-    const show = (i: number) => {
+
+    // Load an image now (used to preload the next service's image before it is needed).
+    const preload = (i: number) => { const img = pics[i]?.querySelector('img'); if (img) img.loading = 'eager'; };
+    preload(1);
+
+    const activate = (i: number) => {
       if (i === cur) return;
-      const down = i > cur;
-      txts.forEach((t, j) => {
-        t.classList.toggle('on', j === i);
-        t.classList.toggle('out', j === cur && down);
-        if (j === i) t.removeAttribute('inert'); else t.setAttribute('inert', '');
-      });
-      pics.forEach((p, j) => {
-        p.classList.toggle('on', j === i);
-        p.classList.toggle('was', j === cur);
-        // Going back up, the current image wipes away upward to reveal the previous one.
-        p.classList.toggle('up', !down && j === cur);
-        if (!down && j === cur) p.classList.remove('was');
-      });
-      dots.forEach((d, j) => d.classList.toggle('on', j === i));
       cur = i;
+      blocks.forEach((b, j) => b.classList.toggle('on', j === i));
+      pics.forEach((p, j) => p.classList.toggle('on', j === i));
+      dots.forEach((d, j) => { d.classList.toggle('on', j === i); d.toggleAttribute('aria-current', j === i); });
+      roll.style.setProperty('--a', String(i));
+      preload(i + 1);
     };
-    const update = () => {
-      if (!pinned.matches) { txts.forEach((t) => t.removeAttribute('inert')); return; }
-      const r = root.getBoundingClientRect();
-      const span = root.offsetHeight - (innerHeight - parseFloat(getComputedStyle(root).getPropertyValue('--header-h') || '88'));
-      const p = Math.min(0.9999, Math.max(0, -r.top / Math.max(1, span)));
-      show(Math.floor(p * txts.length));
+
+    // Active block = the last one whose top has passed the middle of the viewport.
+    const pick = () => {
+      const mid = innerHeight / 2;
+      let i = 0;
+      blocks.forEach((b, j) => { if (b.getBoundingClientRect().top <= mid) i = j; });
+      activate(i);
     };
-    txts.forEach((t, j) => { if (j !== 0 && pinned.matches) t.setAttribute('inert', ''); });
-    addEventListener('scroll', update, { passive: true });
-    addEventListener('resize', update);
-    pinned.addEventListener('change', update);
-    update();
+
+    // Mobile: reveal each block once as it scrolls in.
+    const seen = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('seen'); seen.unobserve(e.target); }
+    }), { threshold: 0.15 });
+    blocks.forEach((b) => seen.observe(b));
+
+    // Dots scroll to their service.
+    dots.forEach((d, j) => d.addEventListener('click', () => {
+      blocks[j].scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'center' });
+    }));
+
+    // On scroll (once per frame): pick the active service, then nudge its image for a subtle parallax.
+    let ticking = false;
+    const onScroll = () => {
+      pick();
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        if (reduce.matches) return;
+        const r = blocks[cur].getBoundingClientRect();
+        const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; // -1..1 around centre
+        pics[cur].style.setProperty('--py', `${(p * 24).toFixed(1)}px`);
+      });
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    pick();
   }
 </script>

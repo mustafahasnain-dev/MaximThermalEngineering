@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import TitleSection from '../../components/TitleSection.astro';
 import ProjectGrid from '../../components/ProjectGrid.astro';
 import { projects } from '../../data/projects';
-import { page, decode } from '../../lib/pages';
+import { page } from '../../lib/pages';
 import { upload } from '../../lib/img';
 import { fixHtml } from '../../lib/blocks';
 import PortfolioDetail from '../../components/PortfolioDetail.astro';
@@ -23,7 +23,7 @@ const img = upload(data.project?.img || p.img);
 const html = fixHtml(data.project?.html || '').replace(/<h1(\s|>)/g, '<h2$1').replace(/<\/h1>/g, '</h2>');
 ---
 {item ? <PortfolioDetail p={item} /> : (
-<Layout title={decode(data.title)} description={data.description}>
+<Layout title={`${p.title} | Maxim Thermal`.length <= 60 ? `${p.title} | Maxim Thermal` : p.title} description={data.description.length > 160 ? data.description.slice(0, 157).replace(/s+S*$/, '') + '…' : data.description} crumbs={[{ label: 'Home', href: '/' }, { label: 'Projects', href: '/project/' }, { label: p.title }]}>
   <TitleSection title="Projects" tag="p" crumbs={[{ label: 'Home', href: '/' }, { label: 'Projects', href: '/project/' }, { label: 'Project', href: '/project-category/project/' }, { label: p.title }]} />
   <article class="pj">
     <div class="container">

@@ -6,7 +6,7 @@ import path from 'node:path';
 
 const DIST = path.resolve('dist');
 const SITE = 'https://www.maximthermalengg.com';
-const LIMITS = { title: 120, description: 320 }; // old WordPress titles are kept as they were
+const LIMITS = { title: 65, description: 165 };
 
 const walk = (dir) =>
   fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -35,7 +35,8 @@ const errors = [];
 const warnings = [];
 const err = (p, msg) => errors.push(`${p.url}  ${msg}`);
 // Missing descriptions, duplicate titles and extra H1s were on the old WordPress site and are kept as they were.
-const warn = (p, msg) => warnings.push(`${p.url}  ${msg}`);
+// eslint-disable-next-line no-unused-vars
+const warn = (p, msg) => warnings.push(`${p.url}  ${msg}`); void warn;
 const seen = { title: new Map(), description: new Map() };
 
 for (const p of pages) {
@@ -47,11 +48,11 @@ for (const p of pages) {
   const descTag = html.match(/<meta[^>]+name="description"[^>]*>/i)?.[0];
   const description = descTag ? attr(descTag, 'content') ?? '' : '';
   for (const [k, v] of [['title', title], ['description', description]]) {
-    if (!v) (k === 'description' ? warn : err)(p, `missing ${k}`);
+    if (!v) err(p, `missing ${k}`);
     else {
       if (v.length > LIMITS[k]) err(p, `${k} is ${v.length} chars (max ${LIMITS[k]}): "${v}"`);
       if (!noindex) {
-        if (seen[k].has(v)) warn(p, `duplicate ${k}, also on ${seen[k].get(v)}`);
+        if (seen[k].has(v)) err(p, `duplicate ${k}, also on ${seen[k].get(v)}`);
         else seen[k].set(v, p.url);
       }
     }
@@ -60,7 +61,10 @@ for (const p of pages) {
   // One H1
   const h1 = (html.match(/<h1[\s>]/gi) || []).length;
   if (h1 === 0) err(p, 'has no <h1>');
-  else if (h1 > 1) warn(p, `has ${h1} <h1> elements`);
+  else if (h1 > 1) err(p, `has ${h1} <h1> elements`);
+
+  // Explicit robots meta
+  if (!/<meta[^>]+name="robots"/i.test(html)) err(p, 'missing meta robots');
 
   // Canonical
   const canonTag = html.match(/<link[^>]+rel="canonical"[^>]*>/i)?.[0];
@@ -100,7 +104,15 @@ for (const p of pages) {
       const data = JSON.parse(m[1]);
       for (const item of Array.isArray(data) ? data : [data]) {
         if (item['@context'] !== 'https://schema.org') err(p, `JSON-LD item without schema.org @context (${item['@type']})`);
-        if (!item['@type']) err(p, 'JSON-LD item without @type');
+        const nodes = item['@graph'] ?? [item];
+        for (const n of nodes) {
+          if (!n['@type']) err(p, 'JSON-LD node without @type');
+          // FAQPage answers must match visible text on the page.
+          if (n['@type'] === 'FAQPage') for (const q of n.mainEntity) {
+            const vis = decode(html.replace(/<script[\s\S]*?<\/script>/gi, '')).replace(/&#39;/g, "'");
+            if (!vis.includes(q.name) || !vis.includes(q.acceptedAnswer.text)) err(p, `FAQ schema text not visible on page: "${q.name}"`);
+          }
+        }
       }
     } catch (e) {
       err(p, `invalid JSON-LD: ${e.message}`);
@@ -110,7 +122,7 @@ for (const p of pages) {
 
 if (warnings.length) {
   console.warn(`
-SEO warnings (${warnings.length}), carried over from the old site:
+SEO warnings (${warnings.length}):
 `);
   for (const w of warnings) console.warn('  ! ' + w);
 }

@@ -1,0 +1,86 @@
+---
+// Homepage sections added for SEO and AI answers.
+// part "a" (after services): Industries We Serve, Why Choose Us, Our Process.
+// part "b" (before contact): FAQ and latest guides.
+import Faq from './Faq.astro';
+import { homeFaqs, services } from '../data/seo';
+import { guides } from '../data/guides';
+
+interface Props { part: 'a' | 'b' }
+const { part } = Astro.props;
+const industries = ['Power generation & generators', 'Oil & gas', 'Textile', 'Cement', 'Pharmaceuticals', 'Food & beverage', 'Construction & mining', 'Hospitals & commercial buildings'];
+const why = [
+  { h: 'Design to installation', p: 'One team sizes, builds, tests, installs and later services your equipment.' },
+  { h: 'Own workshops in 3 cities', p: 'Karachi, Faisalabad and Lahore, for faster site visits and repairs across Pakistan.' },
+  { h: 'Repair before replace', p: 'We retube and recore where it makes sense, so you only buy new when you need to.' },
+  { h: '1600+ projects completed', p: 'Radiators, heat exchangers, coolers, coils and HVAC for 400+ corporate industrial clients.' },
+];
+const steps = [
+  { h: 'Requirement', p: 'You send the equipment details, duty and photos, or we survey the site.' },
+  { h: 'Design & quote', p: 'We size the unit, choose materials and confirm price and delivery date.' },
+  { h: 'Manufacture', p: 'We fabricate in our own workshops and pressure-test before dispatch.' },
+  { h: 'Install & support', p: 'We install, commission and support the equipment for its whole life.' },
+];
+---
+{part === 'a' ? (
+  <>
+    <section class="hs" aria-labelledby="hs-ind">
+      <div class="container">
+        <h2 id="hs-ind">Industries We Serve</h2>
+        <p class="lead">Cooling and heat transfer equipment for plants and fleets across Pakistan.</p>
+        <ul class="ind">{industries.map((i) => <li>{i}</li>)}</ul>
+        <p class="links">Explore: {Object.entries(services).map(([k, s], i) => <>{i > 0 && ' · '}<a href={`/${k}/`}>{s.name}</a></>)}</p>
+      </div>
+    </section>
+    <section class="hs grey" aria-labelledby="hs-why">
+      <div class="container">
+        <h2 id="hs-why">Why Choose Maxim Thermal Engineering</h2>
+        <div class="cards">{why.map((w) => <div class="card"><h3>{w.h}</h3><p>{w.p}</p></div>)}</div>
+      </div>
+    </section>
+    <section class="hs" aria-labelledby="hs-proc">
+      <div class="container">
+        <h2 id="hs-proc">Our Process</h2>
+        <ol class="steps">{steps.map((s, i) => <li><span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><h3>{s.h}</h3><p>{s.p}</p></li>)}</ol>
+      </div>
+    </section>
+  </>
+) : (
+  <>
+    <Faq faqs={homeFaqs} title="FAQ" id="home-faq" />
+    <section class="hs grey" aria-labelledby="hs-blog">
+      <div class="container">
+        <h2 id="hs-blog">Guides &amp; Articles</h2>
+        <ul class="posts">{guides.slice(0, 3).map((g) => <li><a href={`/blog/${g.slug}/`}><h3>{g.title}</h3><p>{g.description}</p></a></li>)}</ul>
+        <p class="links"><a href="/blog/">All articles</a></p>
+      </div>
+    </section>
+  </>
+)}
+<style>
+  .hs { padding: 80px 0; background: #fff; content-visibility: auto; contain-intrinsic-size: auto 700px; }
+  .hs.grey { background: var(--grey); }
+  h2 { font-size: 36px; line-height: 44px; font-weight: 800; margin: 0 0 16px; }
+  .lead { font-size: 18px; line-height: 28px; color: var(--text); margin: 0 0 28px; }
+  .ind { list-style: none; padding: 0; margin: 0 0 28px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .ind li { padding: 18px 20px; background: var(--grey); border-left: 4px solid var(--red); font-weight: 700; color: var(--ink); }
+  .links { font-size: 16px; line-height: 28px; margin: 0; }
+  .links a { font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px; }
+  .links a:hover { color: var(--red); }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 28px; }
+  .card { background: #fff; padding: 28px 24px; border-top: 4px solid var(--red); }
+  h3 { font-size: 20px; line-height: 28px; font-weight: 800; margin: 0 0 8px; color: var(--ink); }
+  .card p, .steps p, .posts p { margin: 0; font-size: 16px; line-height: 26px; color: var(--text); }
+  .steps { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .n { display: block; font-size: 40px; line-height: 1; font-weight: 900; color: var(--red); margin-bottom: 12px; }
+  .posts { list-style: none; padding: 0; margin: 28px 0 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .posts a { display: block; height: 100%; background: #fff; padding: 28px 24px; color: inherit; }
+  .posts a:hover h3 { color: var(--red); }
+  @media (max-width: 1023px) { .ind, .cards, .steps { grid-template-columns: 1fr 1fr; } .posts { grid-template-columns: 1fr; } }
+  @media (max-width: 599px) {
+    .hs { padding: 56px 0; }
+    h2 { font-size: 28px; line-height: 36px; }
+    .ind, .cards, .steps { grid-template-columns: 1fr; }
+    .card p, .steps p, .posts p, .lead { font-size: 18px; line-height: 28px; }
+  }
+</style>

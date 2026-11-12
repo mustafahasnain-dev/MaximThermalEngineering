@@ -9,7 +9,7 @@
   --darker: #111111;
   --grey: #f5f5f5;
   --line: #e0e0e0;
-  --wa: #25d366;
+  --wa: #0f7a3e;
   --font: 'Nunito Sans Variable', 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
   --container: 1200px;
   --header-h: 88px;
@@ -60,7 +60,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .btn-outline-light { background: transparent; color: #fff; border: 1px solid #fff; }
 .btn-outline-light:hover { background: #fff; color: var(--ink); }
 .btn-wa { background: var(--wa); color: #fff; border-radius: 5px; height: 44px; padding: 0 20px; font-size: 15px; font-weight: 600; }
-.btn-wa:hover { background: #1ebe5a; }
+.btn-wa:hover { background: #0b5e30; }
 
 /* Section heading with red bar (et-heading) */
 .sec-title { position: relative; padding-left: 20px; text-transform: uppercase; font-weight: 800; letter-spacing: 0.5px; }

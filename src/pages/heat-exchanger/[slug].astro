@@ -7,6 +7,8 @@ import { posts, type Post } from '../../data/posts';
 import { upload } from '../../lib/img';
 import { fixHtml } from '../../lib/blocks';
 import { decode } from '../../lib/pages';
+import { article } from '../../lib/schema';
+import { getImage } from 'astro:assets';
 
 export function getStaticPaths() {
   return posts.map((p) => ({ params: { slug: p.slug }, props: { post: p } }));
@@ -15,10 +17,18 @@ const { post } = Astro.props as { post: Post };
 const img = upload(post.img);
 const related = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
 const url = encodeURIComponent(new URL(Astro.url.pathname, 'https://www.maximthermalengg.com').href);
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog/' }, { label: 'Heat Exchanger', href: '/category/heat-exchanger/' }, { label: post.title }];
+const og = img ? (await getImage({ src: img, width: 1200, format: 'jpeg' })).src : undefined;
+const iso = new Date(post.date).toISOString().slice(0, 10);
+// Keep titles under ~60 characters for search results.
+const seoTitle = decode(post.seoTitle).replace(/\s*[-|–]\s*Maxim Thermal Engineering$/, '').split(' | ')[0];
+// Descriptions longer than ~160 characters are cut at the last full word.
+const desc = post.description.length > 160 ? post.description.slice(0, 157).replace(/\s+\S*$/, '') + '…' : post.description;
+const title = seoTitle.length > 44 ? seoTitle : `${seoTitle} | Maxim Thermal`;
 const html = fixHtml(post.html).replace(/^<div class="post-content et-clearfix">|<\/div>$/g, '');
 ---
-<Layout title={decode(post.seoTitle)} description={post.description}>
-  <TitleSection title="Blog" tag="p" crumbs={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog/' }, { label: 'Heat Exchanger', href: '/category/heat-exchanger/' }, { label: post.title }]} />
+<Layout title={title} description={desc} ogType="article" ogImage={og} crumbs={crumbs} schema={[article({ title: post.title, description: post.description, path: `/heat-exchanger/${post.slug}/`, image: og, published: iso })]}>
+  <TitleSection title="Blog" tag="p" crumbs={crumbs} />
   <div class="container layout">
     <article class="post">
       {img && <Image class="post-img" src={img} alt={post.title} width={1200} height={720} fit="cover" widths={[800, 1200]} sizes="(max-width: 1023px) 100vw, 800px" loading="eager" />}
@@ -31,24 +41,24 @@ const html = fixHtml(post.html).replace(/^<div class="post-content et-clearfix">
       </div>
       <div class="prose" set:html={html} />
       <section class="related" aria-labelledby="rel">
-        <h4 id="rel">Related posts</h4>
+        <h2 id="rel">Related posts</h2>
         <div class="rel-grid">{related.map((p) => <PostCard post={p} />)}</div>
       </section>
     </article>
     <aside class="sidebar">
       <div class="widget">
-        <h5>Categories</h5>
+        <h2 class="wt">Categories</h2>
         <ul class="cats"><li><a href="/category/heat-exchanger/">Heat Exchanger</a></li></ul>
       </div>
       <div class="widget">
-        <h5>Recent posts</h5>
+        <h2 class="wt">Recent posts</h2>
         <ul class="recent">
           {posts.slice(0, 5).map((p) => {
             const m = upload(p.img);
             return (
               <li>
                 <a href={`/heat-exchanger/${p.slug}/`} class="thumb" tabindex="-1" aria-hidden="true">{m && <Image src={m} alt={p.title} width={72} height={72} fit="cover" loading="lazy" />}</a>
-                <div><h6><a href={`/heat-exchanger/${p.slug}/`}>{p.title}</a></h6><span>{p.date}</span></div>
+                <div><p class="rt"><a href={`/heat-exchanger/${p.slug}/`}>{p.title}</a></p><span>{p.date}</span></div>
               </li>
             );
           })}
@@ -70,10 +80,10 @@ const html = fixHtml(post.html).replace(/^<div class="post-content et-clearfix">
   .prose :global(h3) { font-size: 22px; line-height: 30px; margin: 28px 0 12px; }
   .prose :global(li) { margin-bottom: 4px; }
   .related { margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--line); }
-  .related h4 { font-size: 24px; margin-bottom: 24px; }
+  .related h2 { font-size: 24px; margin-bottom: 24px; }
   .rel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
   .widget { margin-bottom: 48px; }
-  .widget h5 { font-size: 18px; line-height: 26px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .widget .wt { font-size: 18px; line-height: 26px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
   .cats { list-style: none; padding: 0; margin: 0; }
   .cats a { font-weight: 600; color: var(--ink); }
   .cats a:hover, .recent a:hover { color: var(--red); }
@@ -81,7 +91,7 @@ const html = fixHtml(post.html).replace(/^<div class="post-content et-clearfix">
   .recent li { display: flex; gap: 16px; align-items: flex-start; }
   .recent .thumb { flex: none; }
   .recent :global(img) { width: 72px; height: 72px; object-fit: cover; }
-  .recent h6 { font-size: 15px; line-height: 22px; margin: 0 0 4px; }
+  .recent .rt { font-weight: 700; font-size: 15px; line-height: 22px; margin: 0 0 4px; }
   .recent span { font-size: 13px; line-height: 20px; color: #9e9e9e; }
   @media (max-width: 1023px) { .layout { grid-template-columns: 1fr; gap: 32px; } }
   @media (max-width: 599px) { .post-title { font-size: 30px; line-height: 38px; } .rel-grid { grid-template-columns: 1fr; } }

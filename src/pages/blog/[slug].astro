@@ -1,0 +1,85 @@
+---
+// Knowledge-hub guide: Markdown body, FAQ, related services and guides, BlogPosting + FAQPage + breadcrumb schema.
+import { Image, getImage } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import TitleSection from '../../components/TitleSection.astro';
+import Faq from '../../components/Faq.astro';
+import { guides, guide, type Guide } from '../../data/guides';
+import { services } from '../../data/seo';
+import { upload } from '../../lib/img';
+import { article, faqPage } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return guides.map((g) => ({ params: { slug: g.slug }, props: { g } }));
+}
+const { g } = Astro.props as { g: Guide };
+const path = `/blog/${g.slug}/`;
+const img = upload(g.img);
+const og = img ? (await getImage({ src: img, width: 1200, format: 'jpeg' })).src : undefined;
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog/' }, { label: g.title }];
+const fmt = (d: string) => new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const related = g.related.map(guide).filter((x): x is Guide => !!x);
+const svc = g.services.map((k) => ({ href: `/${k}/`, name: services[k]?.name })).filter((s) => s.name);
+const { Content } = g;
+---
+<Layout title={g.seoTitle} description={g.description} ogType="article" ogImage={og} crumbs={crumbs}
+  schema={[article({ title: g.title, description: g.description, path, image: og, published: g.date, modified: g.updated }), faqPage(g.faqs)]}>
+  <TitleSection title="Blog" tag="p" crumbs={crumbs} />
+  <div class="container layout">
+    <article class="post">
+      {img && <Image class="post-img" src={img} alt={g.alt} width={1200} height={630} fit="cover" widths={[800, 1200]} sizes="(max-width: 1023px) 100vw, 800px" loading="eager" fetchpriority="high" />}
+      <div class="post-meta">By Maxim Thermal Engineering · <time datetime={g.date}>{fmt(g.date)}</time>{g.updated && <> · Updated <time datetime={g.updated}>{fmt(g.updated)}</time></>}</div>
+      <h1 class="post-title">{g.title}</h1>
+      <div class="prose"><Content /></div>
+    </article>
+    <aside class="sidebar">
+      <div class="widget">
+        <h2>Related services</h2>
+        <ul class="links">{svc.map((s) => <li><a href={s.href}>{s.name}</a></li>)}</ul>
+      </div>
+      <div class="widget quote">
+        <h2>Need a quote?</h2>
+        <p>Send your equipment details and we will size the right solution.</p>
+        <a class="btn" href="/inquiry/">Request a quote</a>
+      </div>
+    </aside>
+  </div>
+  <Faq faqs={g.faqs} title="FAQ" id="post-faq" />
+  <section class="container rel" aria-labelledby="rel-h">
+    <h2 id="rel-h">Related guides</h2>
+    <ul>{related.map((r) => <li><a href={`/blog/${r.slug}/`}><h3>{r.title}</h3><p>{r.description}</p></a></li>)}</ul>
+  </section>
+</Layout>
+<style>
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 64px; padding: 64px 0 24px; }
+  .post :global(.post-img) { width: 100%; height: auto; margin-bottom: 28px; }
+  .post-meta { font-size: 14px; font-weight: 600; color: #6b6f76; margin-bottom: 8px; }
+  .post-title { font-size: 40px; line-height: 48px; margin: 0 0 24px; }
+  .prose { font-size: 18px; line-height: 30px; color: var(--ink); }
+  .prose :global(h2) { font-size: 28px; line-height: 36px; margin: 40px 0 14px; }
+  .prose :global(h3) { font-size: 21px; line-height: 29px; margin: 28px 0 10px; }
+  .prose :global(p), .prose :global(ul), .prose :global(ol) { margin: 0 0 18px; }
+  .prose :global(li) { margin-bottom: 6px; }
+  .prose :global(a) { color: var(--red); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .prose :global(table) { width: 100%; border-collapse: collapse; margin: 0 0 24px; font-size: 16px; line-height: 24px; }
+  .prose :global(th), .prose :global(td) { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+  .prose :global(th) { background: var(--grey); }
+  .sidebar { position: sticky; top: calc(var(--header-h) + 24px); align-self: start; }
+  .widget { margin-bottom: 32px; }
+  .widget h2 { font-size: 18px; line-height: 26px; margin: 0 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .links { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .links a { font-weight: 700; color: var(--ink); }
+  .links a:hover { color: var(--red); }
+  .quote { background: #1f2125; color: #fff; padding: 24px; }
+  .quote h2 { color: #fff; border-color: #3a3d42; }
+  .quote p { color: #d5d7db; font-size: 15px; line-height: 24px; }
+  .rel { padding: 24px 0 96px; }
+  .rel h2 { font-size: 28px; line-height: 36px; margin: 0 0 24px; }
+  .rel ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .rel a { display: block; height: 100%; padding: 24px; border: 1px solid var(--line); color: inherit; }
+  .rel a:hover h3 { color: var(--red); }
+  .rel h3 { font-size: 20px; line-height: 28px; margin: 0 0 8px; }
+  .rel p { margin: 0; font-size: 15px; line-height: 24px; color: var(--text); }
+  @media (max-width: 1023px) { .layout { grid-template-columns: 1fr; gap: 32px; } .sidebar { position: static; } }
+  @media (max-width: 599px) { .post-title { font-size: 30px; line-height: 38px; } .rel ul { grid-template-columns: 1fr; } }
+</style>

@@ -1,25 +1,42 @@
 ---
 // Every old page built from WPBakery rows: services, about, contact, packing machines.
+// Service pages also get breadcrumbs, extra SEO content, FAQs and Service/FAQPage schema.
 import Layout from '../layouts/Layout.astro';
 import Blocks from '../components/wp/Blocks.astro';
+import Crumbs from '../components/Crumbs.astro';
+import ServiceExtra from '../components/ServiceExtra.astro';
 import { pages, decode, type PageData } from '../lib/pages';
+import { services, pagesSeo } from '../data/seo';
+import { service, faqPage } from '../lib/schema';
 
 export function getStaticPaths() {
   return [...pages.entries()]
     .filter(([name]) => name !== 'home' && name !== 'project' && !name.startsWith('project_'))
-    .map(([name, data]) => ({ params: { slug: name }, props: { data } }));
+    .map(([name, data]) => ({ params: { slug: name }, props: { data, name } }));
 }
-const { data } = Astro.props as { data: PageData };
-// The old Packing Machines page opened with a full-screen slider showing only its title.
-const slider = Astro.params.slug === 'packing-machines' ? ['Packing', 'Machines'] : null;
+const { data, name } = Astro.props as { data: PageData; name: string };
+const path = `/${name}/`;
+const svc = services[name];
+const plain = pagesSeo[name];
+const title = svc?.title ?? plain?.title ?? decode(data.title);
+const description = svc?.description ?? plain?.description ?? data.description;
+const crumbs = [{ label: 'Home', href: '/' }, { label: svc?.name ?? plain?.name ?? decode(data.title).split(' - ')[0] }];
+const schema = svc ? [service(svc.name, svc.serviceType, svc.description, path), faqPage(svc.faqs)] : [];
+
+// Packing Machines: the slider title is the page's only H1; the old section titles become H2s.
+const slider = name === 'packing-machines' ? ['Packing', 'Machines'] : null;
+const demote = (items: any[]): any[] => items.map((b) => b.t === 'row' ? { ...b, cols: b.cols.map((c: any) => ({ ...c, items: demote(c.items) })) } : b.t === 'h' && b.tag === 'h1' ? { ...b, tag: 'h2' } : b);
+const rows = slider ? demote(data.rows) : data.rows;
 ---
-<Layout title={decode(data.title)} description={data.description}>
+<Layout title={title} description={description} crumbs={crumbs} schema={schema}>
+  {svc && <Crumbs crumbs={crumbs} />}
   {slider && (
     <section class="slide" aria-label={slider.join(' ')}>
-      <p class="slide-title">{slider.map((w) => <span>{w}</span>)}</p>
+      <h1 class="slide-title">{slider.map((w, i) => <span>{i > 0 && ' '}{w}</span>)}</h1>
     </section>
   )}
-  <Blocks items={data.rows} />
+  <Blocks items={rows} />
+  {svc && <ServiceExtra s={svc} />}
 </Layout>
 
 <style>

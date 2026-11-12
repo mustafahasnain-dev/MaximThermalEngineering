@@ -1,0 +1,35 @@
+---
+// FAQ accordion. The same questions and answers feed the FAQPage schema, so visible text and schema match.
+import type { Faq } from '../data/seo';
+interface Props { faqs: Faq[]; title?: string; id?: string }
+const { faqs, title = 'Frequently asked questions', id = 'faq' } = Astro.props;
+---
+<section class="faq" aria-labelledby={`${id}-h`}>
+  <div class="container faq-in">
+    <h2 id={`${id}-h`}>{title}</h2>
+    <div class="list">
+      {faqs.map((f, i) => (
+        <details open={i === 0}>
+          <summary><h3>{f.q}</h3><span class="pm" aria-hidden="true"></span></summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .faq { padding: 80px 0; background: #fff; content-visibility: auto; contain-intrinsic-size: auto 900px; }
+  .faq-in { max-width: 960px; }
+  h2 { font-size: 36px; line-height: 44px; font-weight: 800; margin: 0 0 32px; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 64px; padding: 16px 0; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  h3 { margin: 0; font-size: 19px; line-height: 27px; font-weight: 700; color: var(--ink); }
+  .pm { flex: none; position: relative; width: 16px; height: 16px; }
+  .pm::before, .pm::after { content: ''; position: absolute; left: 0; top: 7px; width: 16px; height: 2px; background: var(--red); transition: transform .2s; }
+  .pm::after { transform: rotate(90deg); }
+  details[open] .pm::after { transform: rotate(0); }
+  p { margin: 0 0 20px; font-size: 17px; line-height: 28px; color: var(--text); max-width: 820px; }
+  @media (max-width: 767px) { .faq { padding: 56px 0; } h2 { font-size: 28px; line-height: 36px; } h3 { font-size: 18px; } p { font-size: 18px; } }
+</style>

@@ -1,4 +1,11 @@
-# Netlify redirects. Every page keeps its old WordPress URL, so only WordPress system URLs need mapping.
+# Netlify redirects.
+# Main host is https://www.maximthermalengg.com. Netlify already sends http to https once HTTPS is on;
+# these rules send the bare domain (http and https) to www.
+http://maximthermalengg.com/*   https://www.maximthermalengg.com/:splat  301!
+https://maximthermalengg.com/*  https://www.maximthermalengg.com/:splat  301!
+http://www.maximthermalengg.com/*  https://www.maximthermalengg.com/:splat  301!
+
+# Every page keeps its old WordPress URL, so only WordPress system URLs need mapping.
 /sitemap_index.xml   /sitemap.xml   301
 /wp-sitemap.xml      /sitemap.xml   301
 /page-sitemap.xml    /sitemap.xml   301
