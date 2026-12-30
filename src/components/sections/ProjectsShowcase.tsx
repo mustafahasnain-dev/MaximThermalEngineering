@@ -6,7 +6,7 @@ import { SectionHeading, Hl } from "@/components/ui/SectionHeading";
 export function ProjectsShowcase({ limit, headingLevel = "h2" }: { limit?: number; headingLevel?: "h1" | "h2" }) {
   const list = limit ? projects.slice(0, limit) : projects;
   return (
-    <section id="projects" aria-labelledby="projects-title" className={`section-y bg-white ${headingLevel === "h1" ? "lg:!pt-[150px]" : ""}`}>
+    <section id="projects" aria-labelledby="projects-title" className="section-y bg-white">
       <div className="container-x">
         <SectionHeading
           as={headingLevel}

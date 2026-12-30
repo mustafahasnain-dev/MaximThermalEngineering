@@ -26,7 +26,7 @@ interface Props {
 export function PageHero({ eyebrow, title, lead, crumbs, image, imageAlt = "", accent = "var(--color-red)", children }: Props) {
   const all = [{ label: "Home", href: "/" }, ...crumbs];
   return (
-    <section className="relative overflow-hidden bg-light lg:pt-[78px]">
+    <section className="relative overflow-hidden bg-light">
       <JsonLd
         data={{
           "@context": "https://schema.org",

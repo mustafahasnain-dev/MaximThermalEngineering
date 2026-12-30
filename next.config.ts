@@ -1,8 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Lets devices on the local network load the dev server by this PC's IP.
-  allowedDevOrigins: ["192.168.18.79"],
   images: {
     formats: ["image/avif", "image/webp"],
   },

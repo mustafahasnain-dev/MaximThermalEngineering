@@ -10,7 +10,6 @@ import { services } from "@/content/services";
 import { company } from "@/content/company";
 import { buttonClass } from "@/components/ui/Button";
 import { ArrowRight } from "lucide-react";
-import { DesktopHeader } from "@/components/layout/DesktopHeader";
 
 export function Header() {
   const pathname = usePathname();
@@ -52,9 +51,8 @@ export function Header() {
 
   return (
     <>
-      <DesktopHeader />
       <header
-        className={`sticky top-0 z-50 lg:hidden border-b border-white/75 bg-[linear-gradient(180deg,rgb(255_255_255/0.66),rgb(255_255_255/0.46))] backdrop-blur-[16px] backdrop-saturate-[1.9] transition-shadow duration-300 ${
+        className={`sticky top-0 z-50 border-b border-white/75 bg-[linear-gradient(180deg,rgb(255_255_255/0.66),rgb(255_255_255/0.46))] backdrop-blur-[16px] backdrop-saturate-[1.9] transition-shadow duration-300 ${
           scrolled
             ? "shadow-[inset_0_1px_0_rgb(255_255_255/0.9),0_10px_34px_-14px_rgb(3_18_38/0.45)]"
             : "shadow-[inset_0_1px_0_rgb(255_255_255/0.9)]"

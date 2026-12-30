@@ -50,7 +50,7 @@ export function HeroSection({ children }: { children?: React.ReactNode }) {
   );
 
   return (
-    <section ref={root} aria-label="Introduction" className="relative isolate flex flex-col overflow-hidden bg-light min-[861px]:min-h-[min(calc(100svh-76px),880px)] lg:!min-h-[min(100svh,956px)]">
+    <section ref={root} aria-label="Introduction" className="relative isolate flex flex-col overflow-hidden bg-light min-[861px]:min-h-[min(calc(100svh-76px),880px)]">
       {/* Media layer */}
       <div className="relative h-[clamp(240px,58vw,420px)] overflow-hidden bg-[#cfd7df] min-[861px]:absolute min-[861px]:inset-0 min-[861px]:-z-10 min-[861px]:h-auto">
         <div data-hero="media" className="absolute inset-y-[-6%] inset-x-0 will-change-transform">
@@ -88,7 +88,7 @@ export function HeroSection({ children }: { children?: React.ReactNode }) {
       <div aria-hidden className="grid-texture pointer-events-none absolute inset-0 -z-[5] [mask-image:linear-gradient(90deg,#000_0,#000_30%,transparent_55%)] max-[860px]:hidden" />
 
       {/* Copy */}
-      <div className="container-x relative flex flex-1 items-center pb-7 pt-2 min-[861px]:pb-8 min-[861px]:pt-[clamp(40px,6vh,72px)] lg:!pt-[calc(78px+clamp(40px,6vh,72px))]">
+      <div className="container-x relative flex flex-1 items-center pb-7 pt-2 min-[861px]:pb-8 min-[861px]:pt-[clamp(40px,6vh,72px)]">
         <div className="w-full min-[861px]:w-[58%] xl:w-[min(53%,720px)]">
           <h1 className="display mb-6 text-[clamp(38px,4.15vw,68px)] max-md:text-[clamp(25px,7.4vw,38px)] text-navy" aria-label="Industrial cooling, designed and built in Pakistan">
             {HEADLINE.map((w) => (

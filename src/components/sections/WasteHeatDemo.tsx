@@ -21,7 +21,7 @@ export function WasteHeatDemo({ headingLevel = "h2" }: { headingLevel?: "h1" | "
   const waterDur = Math.max(0.45, 2.4 - (r.waterM3h / 3.6) * 0.25);
 
   return (
-    <section id="heat-recovery" aria-labelledby={`${id}-t`} className={`section-y relative overflow-hidden bg-light ${headingLevel === "h1" ? "lg:!pt-[150px]" : ""}`}>
+    <section id="heat-recovery" aria-labelledby={`${id}-t`} className="section-y relative overflow-hidden bg-light">
       <div aria-hidden className="grid-texture-sm pointer-events-none absolute inset-0" />
       <div className="container-x relative grid items-start gap-[clamp(28px,4vw,56px)] min-[1181px]:grid-cols-[34fr_66fr]">
         <div data-reveal>
