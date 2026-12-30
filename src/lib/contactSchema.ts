@@ -23,7 +23,7 @@ export const contactSchema = z
       .regex(/^([+()\d\s-]{7,})?$/, "Please enter a valid phone number.")
       .optional(),
     /** Honeypot — must stay empty. */
-    website: z.string().max(0).optional().or(z.literal("")),
+    website: z.string().max(200).optional().or(z.literal("")),
     /** Epoch ms when the form was rendered — used to reject instant bot submissions. */
     startedAt: z.number().int().positive(),
   })

@@ -9,7 +9,7 @@ import { CursorTrail } from "@/components/animations/CursorTrail";
 import { FloatingContact } from "@/components/layout/FloatingContact";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { company } from "@/content/company";
-import { organizationJsonLd, siteUrl } from "@/lib/seo";
+import { organizationJsonLd, siteTitle, siteUrl } from "@/lib/seo";
 
 // Google Tag Manager container
 const gtmId = "GTM-K852BVZ4";
@@ -31,14 +31,11 @@ const openSans = Open_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: "Industrial Radiators & Heat Exchangers in Pakistan | Maxim",
-    template: `%s | ${company.name}`,
-  },
+  title: siteTitle,
   description:
     "Industrial radiators, heat exchangers and HVAC coils designed, built and repaired by Maxim Thermal Engineering in Karachi, Lahore and Faisalabad, Pakistan.",
   applicationName: company.name,
-  openGraph: { siteName: company.name, locale: "en_PK", type: "website", images: [{ url: "/images/og-hero.jpg" }] },
+  openGraph: { title: siteTitle, siteName: company.name, locale: "en_PK", type: "website", images: [{ url: "/images/og-hero.jpg" }] },
   robots: { index: true, follow: true },
 };
 

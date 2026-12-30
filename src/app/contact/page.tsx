@@ -5,7 +5,6 @@ import { company } from "@/content/company";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Contact & Request a Quote",
   description: `Contact ${company.name} in Karachi, Lahore and Faisalabad. Call ${company.phone.display} or send your thermal requirement for a quote.`,
   path: "/contact",
 });

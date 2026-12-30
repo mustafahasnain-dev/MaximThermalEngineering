@@ -9,7 +9,6 @@ import { Icon } from "@/components/ui/Icon";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Engineering Solutions",
   description:
     "Industrial, remote, automotive and heavy machinery radiators, heat exchangers, waste heat recovery, HVAC, boiler engineering, fabrication, air & oil coolers and custom thermal solutions.",
   path: "/solutions",

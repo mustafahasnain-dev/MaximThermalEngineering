@@ -3,7 +3,6 @@ import { ContactSection } from "@/components/sections/ContactSection";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Projects",
   description:
     "Selected Maxim Thermal Engineering projects: remote radiators, shell & tube heat exchangers, steam condensing units, AHU coils, oil coolers and more.",
   path: "/projects",

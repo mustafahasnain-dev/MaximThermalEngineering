@@ -8,7 +8,6 @@ import { company } from "@/content/company";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "About Us",
   description: `${company.name} designs, manufactures and services industrial radiators, coils and heat exchangers from workshops in Karachi, Lahore and Faisalabad.`,
   path: "/about",
 });

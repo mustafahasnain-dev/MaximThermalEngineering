@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const s = getService(slug);
   if (!s) return {};
-  return pageMetadata({ title: s.shortName, description: s.metaDescription, path: `/solutions/${s.slug}`, image: s.image });
+  return pageMetadata({ description: s.metaDescription, path: `/solutions/${s.slug}`, image: s.image });
 }
 
 export default async function SolutionPage({ params }: { params: Promise<{ slug: string }> }) {

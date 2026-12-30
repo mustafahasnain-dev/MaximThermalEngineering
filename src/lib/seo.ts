@@ -3,24 +3,24 @@ import { company } from "@/content/company";
 
 export const siteUrl = company.url.replace(/\/$/, "");
 
+/** Browser tab and share title, the same on every page. */
+export const siteTitle = "MAXIM THERMAL";
+
 /** Builds consistent per-page metadata with canonical URL and Open Graph tags. */
 export function pageMetadata({
-  title,
   description,
   path,
   image = "/images/og-hero.jpg",
 }: {
-  title: string;
   description: string;
   path: string;
   image?: string;
 }): Metadata {
   return {
-    title,
     description,
     alternates: { canonical: path },
     openGraph: {
-      title: `${title} | ${company.name}`,
+      title: siteTitle,
       description,
       url: path,
       siteName: company.name,
@@ -28,7 +28,7 @@ export function pageMetadata({
       locale: "en_PK",
       images: [{ url: image }],
     },
-    twitter: { card: "summary_large_image", title: `${title} | ${company.name}`, description, images: [image] },
+    twitter: { card: "summary_large_image", title: siteTitle, description, images: [image] },
   };
 }
 

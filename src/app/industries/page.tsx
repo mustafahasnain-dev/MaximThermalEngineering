@@ -4,7 +4,6 @@ import { ContactSection } from "@/components/sections/ContactSection";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Industries We Serve",
   description:
     "Thermal engineering for power generation, oil & gas, construction & mining, manufacturing, commercial buildings and process & steam plants across Pakistan.",
   path: "/industries",

@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/Button";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Waste Heat Recovery Calculator",
   description:
     "Estimate recoverable heat from engine exhaust or flue gas with an interactive calculator, then talk to Maxim Thermal Engineering about a recovery system.",
   path: "/waste-heat-recovery",
