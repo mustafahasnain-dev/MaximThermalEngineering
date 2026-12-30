@@ -1,0 +1,58 @@
+import type { Industry } from "@/types/content";
+
+export const industries: Industry[] = [
+  {
+    slug: "power-generation",
+    name: "Power Generation",
+    icon: "bolt",
+    image: "/images/ind-power.webp",
+    imageAlt: "Generator radiators and cooling machinery inside a power plant hall",
+    description: "Remote and engine-mounted radiators, exhaust heat recovery and cooling for diesel and gas generator sets.",
+    solutions: ["industrial-radiators", "waste-heat-recovery"],
+  },
+  {
+    slug: "oil-gas",
+    name: "Oil & Gas",
+    icon: "derrick",
+    image: "/images/ind-oil-gas.webp",
+    imageAlt: "Shell and tube heat exchanger within process piping at an oil and gas facility",
+    description: "Process heat exchangers, coolers and heat recovery for upstream and downstream plant.",
+    solutions: ["heat-exchangers", "air-oil-coolers"],
+  },
+  {
+    slug: "construction-mining",
+    name: "Construction & Mining",
+    icon: "excavator",
+    image: "/images/ind-construction.webp",
+    imageAlt: "Mining loader radiator and oil cooler with excavator and dump truck in a quarry",
+    description: "Heavy-duty radiators and oil coolers for excavators, loaders, dump trucks and drilling rigs.",
+    solutions: ["heavy-machinery-radiators", "air-oil-coolers"],
+  },
+  {
+    slug: "manufacturing",
+    name: "Manufacturing",
+    icon: "factory",
+    image: "/images/ind-manufacturing.webp",
+    imageAlt: "Welders fabricating steel beams on a manufacturing shop floor",
+    description: "Machine cooling, compressor coolers and fabricated equipment for production lines.",
+    solutions: ["industrial-fabrication", "air-oil-coolers"],
+  },
+  {
+    slug: "commercial-buildings",
+    name: "Commercial Buildings",
+    icon: "building",
+    image: "/images/ind-commercial.webp",
+    imageAlt: "Rooftop air-cooled condensers and ducting on a commercial building",
+    description: "HVAC systems, AHU coils, ducting, chillers and cooling towers.",
+    solutions: ["hvac-solutions"],
+  },
+  {
+    slug: "process-steam",
+    name: "Process & Steam",
+    icon: "steam",
+    image: "/images/ind-process.webp",
+    imageAlt: "Skid-mounted process piping with valves and instrumentation",
+    description: "Steam condensing, boiler economizers and process water cooling.",
+    solutions: ["boiler-engineering", "heat-exchangers"],
+  },
+];

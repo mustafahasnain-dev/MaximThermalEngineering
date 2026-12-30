@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+/* ============ Design tokens ============ */
+@theme {
+  --color-navy: #071b32;
+  --color-navy-2: #0c2643;
+  --color-red: #e31e24;
+  --color-red-dark: #c1161c;
+  --color-blue: #0878c9;
+  --color-light: #f3f6f9;
+  --color-line: #dce3ea;
+  --color-muted: #4a5b6e;
+
+  --font-head: var(--font-montserrat), system-ui, sans-serif;
+  --font-body: var(--font-open-sans), system-ui, sans-serif;
+
+  --ease-brand: cubic-bezier(0.22, 0.7, 0.18, 1);
+  --shadow-panel: 0 18px 50px -24px rgb(7 27 50 / 0.35);
+}
+
+:root {
+  --header-h: 76px;
+  --gutter: clamp(16px, 4vw, 80px);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    font-family: var(--font-body);
+    color: var(--color-navy);
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 3px;
+  }
+  [id] {
+    scroll-margin-top: calc(var(--header-h) + 8px);
+  }
+}
+
+/* ============ Reusable component classes ============ */
+@layer components {
+  .container-x {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .section-y {
+    padding-block: clamp(64px, 8vw, 112px);
+  }
+  .display {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 0.98;
+  }
+  /* Labels, nav, card titles: upright sentence case — the heavy italic is kept for headlines only. */
+  .label-head {
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-style: normal;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .accent-bar {
+    display: inline-flex;
+    height: 2px;
+    flex: none;
+  }
+  .accent-bar::before {
+    content: "";
+    width: 24px;
+    background: var(--color-red);
+  }
+  .grid-texture {
+    background-image: none;
+  }
+  .grid-texture-sm {
+    background-image: linear-gradient(rgb(7 27 50 / 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(7 27 50 / 0.045) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ============ Range input (waste heat demo) ============ */
+.range {
+  --p: 50%;
+  --c: var(--color-red);
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+.range::-webkit-slider-runnable-track {
+  height: 6px;
+  background: linear-gradient(90deg, var(--c) var(--p), #d3dce5 var(--p));
+}
+.range::-moz-range-track {
+  height: 6px;
+  background: linear-gradient(90deg, var(--c) var(--p), #d3dce5 var(--p));
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--c);
+  box-shadow: 0 4px 12px -4px rgb(7 27 50 / 0.5);
+}
+.range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--c);
+}
+
+/* ============ Flow animation in the WHR diagram ============ */
+.flow {
+  stroke-dasharray: 10 14;
+  animation: flow var(--dur, 1.2s) linear infinite;
+}
+.tube-flow {
+  stroke-dasharray: 6 10;
+  animation: flow var(--dur, 1.2s) linear infinite;
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+/* Hide reveal targets only once JS has confirmed motion is allowed (prevents FOUC without breaking no-JS). */
+.motion-ready [data-reveal] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Large & 4K displays: scale the whole layout proportionally so type,
+   spacing and imagery keep the same visual weight as on a 1920px screen. */
+@media (min-width: 2200px) { html { zoom: 1.2; --page-zoom: 1.2; } }
+@media (min-width: 2700px) { html { zoom: 1.45; --page-zoom: 1.45; } }
+@media (min-width: 3400px) { html { zoom: 1.85; --page-zoom: 1.85; } }
+
+/* Engineering Solutions showcase: dissolve the artwork's light left panel into the fixed
+   background (iso-lines parallel to the artwork's diagonal) and soften its top/bottom edges. */
+.showcase-mask {
+  -webkit-mask-image: linear-gradient(131deg, transparent 30%, #000 37%),
+    linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(131deg, transparent 30%, #000 37%),
+    linear-gradient(180deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* Product banner: smooth rolling-hill top edge (same curve as the rim glow in ProductRangeBanner). */
+.product-wave {
+  --wh: 48px;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 80C150 72 250 8 420 6C650 3 800 42 1000 32C1200 22 1330 8 1440 30V80H0Z'/%3E%3C/svg%3E"), linear-gradient(#000, #000);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 80C150 72 250 8 420 6C650 3 800 42 1000 32C1200 22 1330 8 1440 30V80H0Z'/%3E%3C/svg%3E"), linear-gradient(#000, #000);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: top, 0 calc(var(--wh) - 1px);
+  mask-position: top, 0 calc(var(--wh) - 1px);
+  -webkit-mask-size: 100% var(--wh), 100% calc(100% - var(--wh) + 1px);
+  mask-size: 100% var(--wh), 100% calc(100% - var(--wh) + 1px);
+}
+@media (min-width: 768px) {
+  .product-wave {
+    --wh: 80px;
+  }
+}

@@ -1,17 +1,22 @@
-# Netlify redirects.
-# Main host is https://www.maximthermalengg.com. Netlify already sends http to https once HTTPS is on;
-# these rules send the bare domain (http and https) to www.
-http://maximthermalengg.com/*   https://www.maximthermalengg.com/:splat  301!
-https://maximthermalengg.com/*  https://www.maximthermalengg.com/:splat  301!
-http://www.maximthermalengg.com/*  https://www.maximthermalengg.com/:splat  301!
-
-# Every page keeps its old WordPress URL, so only WordPress system URLs need mapping.
-/sitemap_index.xml   /sitemap.xml   301
-/wp-sitemap.xml      /sitemap.xml   301
-/page-sitemap.xml    /sitemap.xml   301
-/post-sitemap.xml    /sitemap.xml   301
-/project-sitemap.xml /sitemap.xml   301
-/feed/*              /blog/         301
-/author/*            /blog/         301
-/generator-air-compressor-services/  /  301
-/boiler-engineering-services/  /  301
+/about-us /about 301
+/about-us/ /about 301
+/contact-us /contact 301
+/contact-us/ /contact 301
+/inquiry /contact 301
+/inquiry/ /contact 301
+/industrial-radiators /solutions/industrial-radiators 301
+/industrial-radiators/ /solutions/industrial-radiators 301
+/heavy-machinery /solutions/heavy-machinery-radiators 301
+/heavy-machinery/ /solutions/heavy-machinery-radiators 301
+/automotive-radiators /solutions/automotive-radiators 301
+/automotive-radiators/ /solutions/automotive-radiators 301
+/heat-exchanger /solutions/heat-exchangers 301
+/heat-exchanger/ /solutions/heat-exchangers 301
+/hvac /solutions/hvac-solutions 301
+/hvac/ /solutions/hvac-solutions 301
+/condenser-evaporator-coils /solutions/hvac-solutions 301
+/condenser-evaporator-coils/ /solutions/hvac-solutions 301
+/oil-coolers-air-coolers /solutions/air-oil-coolers 301
+/oil-coolers-air-coolers/ /solutions/air-oil-coolers 301
+/industrial-fabrication /solutions/industrial-fabrication 301
+/industrial-fabrication/ /solutions/industrial-fabrication 301

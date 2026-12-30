@@ -1,0 +1,479 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { ChevronRight, Pause, Play } from "lucide-react";
+import type { SlideData } from "@/types/content";
+import { Icon } from "@/components/ui/Icon";
+import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from "@/lib/gsap";
+
+/** Time each slide stays before the next one comes in by itself. */
+const AUTO_MS = 5000;
+const pad = (n: number) => String(n).padStart(2, "0");
+/** Pinned, scroll-driven mode. Anything smaller, shorter or reduced-motion gets the swipe slider. */
+const PIN_QUERY =
+  "(min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference), (min-width: 768px) and (min-height: 900px) and (prefers-reduced-motion: no-preference)";
+const NAV_NAMES: Record<string, string> = {
+  "remote-radiators": "Remote Radiators",
+  "oil-air-fuel-coolers": "Aluminium Coolers",
+  "hvac-coils": "HVAC & Steam Coils",
+  "ducting-systems": "Ventilation & HVAC",
+  "conveyor-systems": "Conveyors & Fabrication",
+  "vehicle-radiators": "Vehicle Radiators",
+};
+
+/**
+ * Engineering Solutions showcase. One fixed industrial background; the solutions are full-showcase
+ * layers that ride a scrubbed ScrollTrigger timeline: the next one rises from the bottom and pushes
+ * the current one up. Scrolling back reverses it. Without pinning (phones, short screens, reduced
+ * motion) the same slides become a sideways swipe slider with arrows and progress marks.
+ */
+export function ServiceShowcase({ slides }: { slides: SlideData[] }) {
+  const root = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
+  const swiper = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLSpanElement>(null);
+  const trigger = useRef<ScrollTrigger | null>(null);
+  const [active, setActive] = useState(0);
+  const [pinned, setPinned] = useState(false);
+  const n = slides.length;
+  const [held, setHeld] = useState(false); // a finger (or mouse button) is resting on the slide
+  const [stopped, setStopped] = useState(false); // pause button
+  const [inView, setInView] = useState(false);
+  const [still, setStill] = useState(true); // reduced motion: never move by itself
+
+  useEffect(() => {
+    setStill(prefersReducedMotion());
+    const watch = new IntersectionObserver(([e]) => setInView(e.intersectionRatio >= 0.3), { threshold: [0, 0.3] });
+    if (swiper.current) watch.observe(swiper.current);
+    return () => watch.disconnect();
+  }, []);
+
+  // Phones: the slides stack up and down. Each one stays put while the next slides up over it.
+  useEffect(() => {
+    const phone = window.matchMedia("(max-width: 767px)");
+    const layers = Array.from(swiper.current?.querySelectorAll<HTMLElement>("[data-layer]") ?? []);
+    const place = () => {
+      const top = document.querySelector("header")?.offsetHeight ?? 0;
+      // A slide taller than the screen sticks only after its bottom has been seen (64px = Call/WhatsApp bar).
+      layers.forEach((l) => (l.style.top = phone.matches ? `${Math.min(top, window.innerHeight - 64 - l.offsetHeight)}px` : ""));
+    };
+    place();
+    const sizes = new ResizeObserver(place);
+    layers.forEach((l) => sizes.observe(l));
+    window.addEventListener("resize", place);
+    return () => {
+      sizes.disconnect();
+      window.removeEventListener("resize", place);
+    };
+  }, [n]);
+
+  // Auto-advance. Holding, swiping or scrolling the page starts the 5 seconds again.
+  useEffect(() => {
+    if (still || stopped || held || (!pinned && !inView)) return;
+    if (window.matchMedia("(max-width: 767px)").matches) return; // phones move by the visitor's own scroll
+    let timer: number;
+    const arm = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        arm();
+        if (document.hidden || frame.current?.querySelector(":focus-visible")) return;
+        const next = (active + 1) % n;
+        const st = trigger.current;
+        if (pinned) {
+          // Desktop: move the page to the next slide, only while the showcase fills the screen.
+          if (st && window.scrollY >= st.start - 4 && window.scrollY <= st.end + 4) goTo(next);
+        } else swipeTo(next);
+      }, AUTO_MS);
+    };
+    arm();
+    window.addEventListener("scroll", arm, { passive: true });
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", arm);
+    };
+  }, [pinned, still, stopped, held, inView, active, n]);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(PIN_QUERY, () => {
+        const rootEl = root.current!;
+        const header = () => document.querySelector("header");
+        const hdr = () => header()?.getBoundingClientRect().height ?? 0; // on-screen px, as ScrollTrigger measures
+        // The frame fills the screen below the header and sticks there while the tall track scrolls past
+        // (sticky rather than a JS pin, which mis-sizes under the large-screen CSS zoom). Sizes are layout px.
+        const fit = () => {
+          const zoom =
+            parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+          const top = header()?.offsetHeight ?? 0;
+          const h = window.innerHeight / zoom - top;
+          frame.current!.style.height = `${h}px`;
+          frame.current!.style.top = `${top}px`;
+          track.current!.style.height = `${h * n}px`;
+        };
+        fit();
+        rootEl.dataset.mode = "pinned";
+        if (swiper.current) swiper.current.scrollLeft = 0;
+        setActive(0);
+        setPinned(true);
+
+        const layers = gsap.utils.toArray<HTMLElement>("[data-layer]", rootEl);
+        const tl = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: track.current,
+            start: () => `top top+=${hdr()}`,
+            end: "bottom bottom",
+            scrub: 0.7,
+            invalidateOnRefresh: true,
+            snap: {
+              snapTo: 1 / (n - 1),
+              inertia: false,
+              directional: false,
+              duration: { min: 0.25, max: 0.7 },
+              delay: 0.1,
+              ease: "power2.inOut",
+            },
+            onUpdate: (self) => {
+              if (bar.current)
+                bar.current.style.transform = `scaleX(${self.progress})`;
+              setActive(Math.round(self.progress * (n - 1)));
+            },
+          },
+        });
+        trigger.current = tl.scrollTrigger ?? null;
+
+        layers.forEach((layer, i) => {
+          if (!i) return;
+          const prev = layers[i - 1];
+          const at = i - 1;
+          // The next solution rises from the bottom while the current one is pushed out of the top.
+          tl.fromTo(
+            layer,
+            { yPercent: 100 },
+            { yPercent: 0, duration: 1, ease: "power3.inOut" },
+            at,
+          )
+            .to(prev, { yPercent: -100, duration: 1, ease: "power3.inOut" }, at)
+            // Secondary motion, kept subtle: product settles, copy follows in order.
+            .fromTo(
+              layer.querySelector("[data-product]"),
+              { scale: 1.1, yPercent: 8 },
+              { scale: 1, yPercent: 0, duration: 1, ease: "power3.out" },
+              at,
+            )
+            .fromTo(
+              layer.querySelectorAll("[data-in]"),
+              { y: 34, opacity: 0 },
+              // Must finish inside this step so the timeline is exactly n-1 long and snapping lands on whole slides.
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.35,
+                stagger: 0.035,
+                ease: "power2.out",
+              },
+              at + 0.3,
+            );
+        });
+
+        window.addEventListener("resize", fit);
+        return () => {
+          window.removeEventListener("resize", fit);
+          frame.current?.style.removeProperty("height");
+          frame.current?.style.removeProperty("top");
+          track.current?.style.removeProperty("height");
+          delete rootEl.dataset.mode;
+          trigger.current = null;
+          setPinned(false);
+          setActive(0);
+        };
+      });
+    },
+    { scope: root, dependencies: [n] },
+  );
+
+  // Nav click: jump the scroll position to the slide; the scrubbed timeline animates the move there.
+  const goTo = (i: number) => {
+    const st = trigger.current;
+    if (!st) return;
+    window.scrollTo({
+      top: st.start + (i / (n - 1)) * (st.end - st.start),
+      behavior: "instant",
+    });
+  };
+
+  /** Swipe mode: slide sideways to slide i. */
+  const swipeTo = (i: number) => {
+    const el = swiper.current;
+    el?.scrollTo({ left: i * el.clientWidth, behavior: prefersReducedMotion() ? "instant" : "smooth" });
+  };
+
+  const toggle = still ? undefined : () => setStopped((v) => !v);
+
+  return (
+    <div ref={root} className="group/show">
+      <div ref={track}>
+        <div
+          ref={frame}
+          className="relative isolate overflow-hidden max-md:overflow-visible group-data-[mode=pinned]/show:sticky group-data-[mode=pinned]/show:bg-[#06182C]"
+        >
+          <Backdrop />
+
+          {!pinned && <div className="max-md:hidden"><SwipeBar name={NAV_NAMES[slides[active].slug] ?? slides[active].shortName} active={active} n={n} go={swipeTo} stopped={stopped} toggle={toggle} /></div>}
+
+          {/* Phones and small tablets: one slide per screen, swiped sideways. Pinned mode: layers stacked on top of each other. */}
+          <div
+            ref={swiper}
+            onTouchStart={() => setHeld(true)}
+            onTouchEnd={(e) => e.touches.length === 0 && setHeld(false)}
+            onTouchCancel={() => setHeld(false)}
+            onPointerDown={(e) => e.pointerType === "mouse" && setHeld(true)}
+            onPointerUp={(e) => e.pointerType === "mouse" && setHeld(false)}
+            onPointerLeave={(e) => e.pointerType === "mouse" && setHeld(false)}
+            onContextMenu={(e) => !pinned && e.preventDefault()}
+            onScroll={(e) => {
+              const el = e.currentTarget;
+              if (!pinned && el.clientWidth) setActive(Math.max(0, Math.min(n - 1, Math.round(el.scrollLeft / el.clientWidth))));
+            }}
+            className="relative flex select-none snap-x snap-mandatory [-webkit-touch-callout:none] group-data-[mode=pinned]/show:select-auto overflow-x-auto overflow-y-hidden overscroll-x-contain bg-[#06182C] max-md:flex-col max-md:snap-none max-md:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden group-data-[mode=pinned]/show:block group-data-[mode=pinned]/show:h-full group-data-[mode=pinned]/show:snap-none group-data-[mode=pinned]/show:overflow-visible group-data-[mode=pinned]/show:bg-transparent"
+          >
+            {slides.map((s, i) => (
+              <Layer key={s.slug} s={s} i={i} active={i === active} hidden={pinned && i !== active} />
+            ))}
+          </div>
+
+          {!pinned && (
+            <div className="relative z-10 flex gap-1.5 bg-[#06182C] px-[var(--gutter)] pb-3 max-md:hidden">
+              {slides.map((s, i) => (
+                <button
+                  key={s.slug}
+                  type="button"
+                  onClick={() => swipeTo(i)}
+                  aria-label={`Show slide ${i + 1}: ${s.shortName}`}
+                  aria-current={i === active}
+                  className="flex h-11 flex-1 items-center"
+                >
+                  <span className={`h-1 w-full -skew-x-[30deg] transition-colors duration-300 ${i === active ? "bg-red" : "bg-white/25"}`} />
+                </button>
+              ))}
+            </div>
+          )}
+
+          {pinned && (
+            <nav
+              aria-label="Engineering solutions"
+              className={`absolute inset-x-0 bottom-0 z-30 px-[var(--gutter)] md:pr-[max(var(--gutter),92px)] pb-4 pt-12 lg:pb-6 ${slides[active].benefitsTitle ? "" : "bg-gradient-to-t from-[#06182C] from-60% to-transparent"}`}
+            >
+              <div className="flex items-center gap-3">
+                <div className="relative h-px flex-1 bg-white/20">
+                  <span
+                    ref={bar}
+                    className="absolute inset-0 origin-left scale-x-0 bg-red"
+                  />
+                </div>
+                {toggle && (
+                  <button type="button" aria-label={stopped ? "Play slides" : "Pause slides"} onClick={toggle} className="-my-3 grid size-7 flex-none place-items-center text-white/70 hover:text-white">
+                    {stopped ? <Play className="size-4" /> : <Pause className="size-4" />}
+                  </button>
+                )}
+              </div>
+              <ol className="grid gap-2 pt-3" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
+                {slides.map((s, i) => (
+                  <li key={s.slug}>
+                    <button
+                      type="button"
+                      onClick={() => goTo(i)}
+                      aria-current={i === active}
+                      className={`group flex w-full items-baseline gap-2 text-left transition-colors ${i === active ? "text-white" : "text-white/50 hover:text-white/80"}`}
+                    >
+                      <span
+                        className={`display text-[13px] ${i === active ? "text-red" : ""}`}
+                      >
+                        {pad(i + 1)}
+                      </span>
+                      <span className="text-[11px] font-semibold leading-tight xl:text-[13px]">
+                        {NAV_NAMES[s.slug] ?? s.shortName}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** The one fixed environment: factory floor photo, navy grade, blueprint grid and red diagonals. */
+function Backdrop() {
+  return (
+    <div
+      aria-hidden
+      className="absolute inset-0 -z-10 hidden group-data-[mode=pinned]/show:block"
+    >
+      <Image
+        src="/images/ind-manufacturing.webp"
+        alt=""
+        fill
+        sizes="100vw"
+        className="scale-105 object-cover opacity-45 blur-[3px]"
+      />
+      <div className="absolute inset-0 bg-[linear-gradient(105deg,rgb(5_20_38/0.96)_0%,rgb(7_27_50/0.9)_42%,rgb(8_44_88/0.72)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(rgb(120_170_230/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(120_170_230/0.07)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_at_70%_45%,#000,transparent_75%)]" />
+      <div className="absolute left-[39%] top-[-15%] h-[130%] w-[5px] rotate-[24deg] bg-gradient-to-b from-red via-red/70 to-transparent" />
+      <div className="absolute left-[41.5%] top-[-15%] h-[130%] w-[2px] rotate-[24deg] bg-gradient-to-b from-red/60 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#06182C] to-transparent" />
+    </div>
+  );
+}
+
+/** Swipe mode header: slide number, name and arrows. */
+function SwipeBar({ name, active, n, go, stopped, toggle }: { name: string; active: number; n: number; go: (i: number) => void; stopped: boolean; toggle?: () => void }) {
+  const arrow = "grid size-11 -skew-x-[14deg] place-items-center bg-red text-white transition-opacity disabled:bg-white/10 disabled:text-white/40";
+  return (
+    <div className="relative z-10 flex items-center gap-3 border-b border-white/10 bg-[#06182C] px-[var(--gutter)] py-1.5 text-white">
+      <p className="display flex-none text-[17px]">
+        <span className="text-[#FF5A5F]">{pad(active + 1)}</span>
+        <span className="text-white/60"> / {pad(n)}</span>
+      </p>
+      <p className="min-w-0 flex-1 truncate text-[13px] font-semibold text-white/85">{name}</p>
+      <div className="flex flex-none gap-2">
+        {toggle && (
+          <button type="button" aria-label={stopped ? "Play slides" : "Pause slides"} onClick={toggle} className="grid size-11 place-items-center text-white/80">
+            {stopped ? <Play className="size-5" /> : <Pause className="size-5" />}
+          </button>
+        )}
+        <button type="button" aria-label="Previous slide" disabled={active === 0} onClick={() => go(active - 1)} className={arrow}>
+          <ChevronRight className="size-5 rotate-180 skew-x-[14deg]" strokeWidth={2.6} />
+        </button>
+        <button type="button" aria-label="Next slide" disabled={active === n - 1} onClick={() => go(active + 1)} className={arrow}>
+          <ChevronRight className="size-5 skew-x-[14deg]" strokeWidth={2.6} />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function Layer({ s, i, active, hidden }: { s: SlideData; i: number; active: boolean; hidden: boolean }) {
+  return (
+    <article
+      data-layer
+      aria-label={`${pad(i + 1)}: ${s.shortName}`}
+      aria-hidden={hidden || undefined}
+      inert={hidden}
+      id={`p-${s.slug}`}
+      data-name={s.shortName}
+      className="relative max-md:sticky max-md:border-t-4 max-md:border-red max-md:shadow-[0_-14px_28px_rgb(0_0_0/0.45)] flex w-full flex-none snap-start snap-always flex-col overflow-hidden bg-[#06182C] will-change-transform lg:grid lg:min-h-[560px] lg:grid-cols-[40%_60%] group-data-[mode=pinned]/show:absolute group-data-[mode=pinned]/show:inset-0 group-data-[mode=pinned]/show:grid group-data-[mode=pinned]/show:grid-cols-1 group-data-[mode=pinned]/show:lg:grid-cols-[40%_60%] group-data-[mode=pinned]/show:min-h-0 group-data-[mode=pinned]/show:bg-transparent"
+    >
+      {/* Product render */}
+      <div className={`relative w-full lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[86%] ${s.sceneHasAlpha ? "aspect-[1420/760] max-md:aspect-[19/10]" : "aspect-[1966/800]"}`}>
+        {/* Centring stays on this wrapper: GSAP owns the transform of [data-product] and would freeze or drop it on resize. */}
+        <div
+          className={`absolute inset-0 lg:top-1/2 lg:h-auto lg:aspect-[1966/800] lg:-translate-y-1/2 ${s.benefitsTitle ? "lg:group-data-[mode=pinned]/show:[@media(min-height:720px)]:bottom-[calc(clamp(76px,9.5vh,96px)+clamp(52px,4vw,76px))] lg:group-data-[mode=pinned]/show:[@media(min-height:720px)]:top-auto lg:group-data-[mode=pinned]/show:[@media(min-height:720px)]:translate-y-0" : ""}`}
+        >
+          <div data-product className="absolute inset-0">
+            <Image
+              src={s.scene ?? s.image}
+              alt={s.imageAlt}
+              fill
+              sizes="(min-width:1024px) 80vw, 100vw"
+              loading="eager"
+              className={`object-cover transition-transform duration-700 ease-out group-data-[mode=pinned]/show:transform-none ${active ? "" : "scale-[1.06]"} ${s.sceneHasAlpha ? "object-right" : "showcase-mask"}`}
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Copy */}
+      <div
+        className={`relative z-10 flex flex-1 flex-col justify-start px-[var(--gutter)] pb-5 pt-4 text-white max-md:flex-none max-md:px-4 max-md:pb-4 max-md:pt-2 sm:pb-7 sm:pt-5 lg:justify-center group-data-[mode=pinned]/show:justify-center lg:py-8 group-data-[mode=pinned]/show:pb-[clamp(72px,9vh,96px)] group-data-[mode=pinned]/show:pt-6 ${s.benefitsTitle ? "lg:group-data-[mode=pinned]/show:justify-start lg:group-data-[mode=pinned]/show:pt-[clamp(18px,4.6vh,64px)]" : ""}`}
+      >
+        <h3 data-in className="mb-3 sm:mb-[clamp(12px,2.2vh,24px)] max-md:mb-2 max-md:min-h-[62px] max-md:justify-center flex flex-col items-start gap-1.5 uppercase">
+          <TitleBox text={s.title[0]} className="lg:w-[36.5vw] bg-[linear-gradient(#f0121b,#b9070f)]" />
+          <span className="flex items-stretch gap-2.5">
+            <TitleBox text={s.title[1]} className="border-2 border-[#2f6fb5] lg:w-[34vw] bg-[linear-gradient(#0f3f7c,#062248)]" />
+            {[0, 1, 2].map((k) => (
+              <span key={k} aria-hidden className="w-[clamp(5px,0.5vw,9px)] -skew-x-[14deg] bg-red max-sm:hidden" />
+            ))}
+          </span>
+        </h3>
+        <p
+          data-in
+          className="mb-3.5 sm:mb-[clamp(14px,2.6vh,30px)] max-w-[46ch] min-h-[2.75em] max-md:mb-3 max-md:text-[13px] text-[14px] sm:text-[clamp(15px,1.15vw,22px)] leading-snug text-white/85"
+        >
+          {s.summary}
+          {s.summaryAccent && <strong className="text-[#FF5A5F]"> {s.summaryAccent}</strong>}
+        </p>
+        <ul className={`max-md:mb-3 max-md:grid-cols-2 max-md:gap-1.5 mb-4 sm:mb-[clamp(18px,3.2vh,36px)] grid content-start gap-x-6 lg:min-h-[calc(3*clamp(40px,3vw,52px)+2*clamp(8px,1.6vh,16px))] gap-y-[clamp(8px,1.6vh,16px)] ${s.features.length > 4 ? "grid-cols-2 max-sm:gap-x-3" : ""} sm:grid-cols-2 ${s.features.length < 4 ? "lg:grid-cols-1" : ""}`}>
+          {s.features.map((f) => (
+            <li data-in key={f.label} className="flex items-center gap-2.5 sm:gap-3.5 max-md:gap-2 max-md:border-l-2 max-md:border-red max-md:bg-white/[0.07] max-md:px-2 max-md:py-1.5 max-md:last:odd:col-span-2">
+              <span className="grid size-9 flex-none sm:size-[clamp(40px,3vw,52px)] -skew-x-[14deg] place-items-center border-[1.5px] border-red bg-white max-md:size-[18px] max-md:skew-x-0 max-md:border-0 max-md:bg-transparent">
+                <Icon
+                  name={f.icon}
+                  strokeWidth={1.5}
+                  className="size-[62%] skew-x-[14deg] text-red-dark max-md:size-full max-md:skew-x-0 max-md:text-[#FF5A5F]"
+                />
+              </span>
+              <span className="text-[clamp(11px,3.35vw,13.5px)] sm:text-[clamp(13.5px,1vw,19px)] font-bold leading-tight max-md:text-[11.5px] max-md:font-semibold">
+                {f.label}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <div data-in className="max-lg:mt-auto group-data-[mode=pinned]/show:mt-0">
+          <Link
+            href={s.href ?? `/solutions/${s.slug}`}
+            className="inline-flex -skew-x-[14deg] items-center bg-red px-8 py-3 max-md:flex max-md:mx-2 max-md:justify-center max-md:py-2.5 text-white sm:py-3.5 shadow-[6px_0_0_rgb(255_255_255/0.9)] transition-transform hover:-translate-y-0.5"
+          >
+            <span className="label-head flex skew-x-[14deg] items-center gap-2 text-[15px] not-italic">
+              Learn More <ChevronRight className="size-4" strokeWidth={2.6} />
+            </span>
+            <span className="sr-only"> about {s.shortName}</span>
+          </Link>
+        </div>
+      </div>
+
+      {/* Bottom bar, the same on every slide; sits above the slide menu when pinned (left out on short screens) */}
+      {s.benefitsTitle && (
+        <div className="relative z-10 flex flex-col max-md:flex-1 border-t-2 border-[#2f86d6] bg-[linear-gradient(#022a5a,#001230)] text-white lg:flex-row lg:col-span-2 lg:h-[clamp(52px,4vw,76px)] group-data-[mode=pinned]/show:absolute group-data-[mode=pinned]/show:inset-x-0 group-data-[mode=pinned]/show:bottom-[clamp(76px,9.5vh,96px)] group-data-[mode=pinned]/show:max-lg:hidden group-data-[mode=pinned]/show:[@media(max-height:719px)]:hidden">
+          <p className="display flex items-center bg-[linear-gradient(#ff0a14,#a80006)] py-2.5 max-md:justify-center max-md:px-3 max-md:py-1.5 max-md:text-[11px] lg:py-3 pl-[var(--gutter)] pr-[clamp(28px,3.4vw,64px)] text-[clamp(13px,1.06vw,20px)] !leading-tight whitespace-nowrap lg:-mt-0.5 lg:w-[23.5%] lg:flex-none lg:[clip-path:polygon(0_0,100%_0,calc(100%-clamp(18px,2.2vw,42px))_100%,0_100%)]">
+            {s.benefitsTitle}:
+          </p>
+          <ul className="grid max-md:min-h-0 max-md:flex-none max-md:grid-cols-4 max-md:content-start max-md:gap-x-1 max-md:gap-y-3 max-md:px-2 max-md:py-3 min-h-[176px] flex-1 grid-cols-2 content-evenly md:min-h-[112px] md:grid-cols-4 gap-x-3 gap-y-2 px-[var(--gutter)] py-2.5 lg:min-h-0 lg:flex lg:items-center lg:gap-0 lg:px-0 lg:py-2.5">
+            {s.benefits.map((b) => (
+              <li key={b.label} className="flex items-center max-md:flex-col max-md:justify-start max-md:gap-1 max-md:text-center gap-[clamp(7px,0.6vw,12px)] lg:flex-auto lg:justify-center lg:border-l lg:border-[#4d8fd0] lg:px-1.5 lg:first:border-l-0">
+                <Icon name={b.icon} strokeWidth={1.5} className={`flex-none lg:size-[clamp(22px,2.1vw,40px)] ${s.benefits.length > 4 ? "size-6" : "size-8"} max-md:size-6`} />
+                <span className={`whitespace-pre-line ${s.benefits.length > 4 ? "text-[clamp(11.5px,3.4vw,13px)]" : "text-[clamp(12px,3.6vw,14px)]"} font-bold leading-[1.15] max-md:text-[10px] max-md:font-semibold lg:text-[clamp(11px,0.95vw,18px)]`}>{b.label}</span>
+              </li>
+            ))}
+          </ul>
+          <span aria-hidden className="w-[6%] flex-none bg-[linear-gradient(#ff0a14,#a80006)] [clip-path:polygon(100%_0,100%_100%,35%_100%)] max-lg:hidden" />
+        </div>
+      )}
+    </article>
+  );
+}
+
+/** One slanted box of the slide title: same box and type size on every slide, smaller type only for lines that would not fit. */
+function TitleBox({ text, className }: { text: string; className: string }) {
+  const lines = text.split("\n");
+  const length = Math.max(...lines.map((line) => line.length));
+  const wide = lines.length > 1 ? 1.45 : length > 24 ? 1.5 : 2.1;
+  const small = Math.min(5.2, 100 / length);
+  return (
+    <span className={`flex -skew-x-[14deg] items-center px-[clamp(12px,1.3vw,26px)] py-[clamp(5px,0.55vw,11px)] lg:h-[min(3.7vw,71px)] lg:py-0 ${className}`}>
+      <span
+        style={{ "--wide": `min(${wide}vw, ${wide * 19}px)`, "--small": `min(${small}vw, ${small * 7.7}px)` } as CSSProperties}
+        className="display block skew-x-[14deg] whitespace-pre text-[length:var(--small)] !leading-[1.08] lg:text-[length:var(--wide)]"
+      >
+        {text}
+      </span>
+    </span>
+  );
+}

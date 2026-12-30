@@ -1,6 +1,11 @@
-# Maxim Thermal Engineering: Astro website
+# Maxim Thermal Engineering website
 
-> **Current direction (2026-10-27):** the owner asked for an exact copy of the old WordPress site
+> **Current site (2026-12-30):** the Astro site was replaced by the owner's developer's Next.js site
+> (App Router, TypeScript, Tailwind 4, GSAP). See `README.md` and `DEVELOPER-NOTES.md` for how it is
+> built and deployed; edit content in `src/content/`. Everything below describes the old Astro build
+> (last version: commit 427f54d) and is kept only as background on the business, brand and facts.
+>
+> **Earlier direction (2026-10-27):** the owner asked for an exact copy of the old WordPress site
 > (https://www.maximthermalengg.com/): same pages, URLs, copy, images, colours (#C62828) and font
 > (Nunito Sans). This overrides the design, brand and lead-system sections below until the owner says
 > otherwise. Page content lives in `src/data/pages/*.json` (extracted from the old WPBakery rows) and is

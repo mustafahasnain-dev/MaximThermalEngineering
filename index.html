@@ -1,0 +1,1657 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maxim Thermal Engineering | Industrial Radiators, Heat Exchangers &amp; Thermal Solutions</title>
+<meta name="description" content="Maxim Thermal Engineering, Karachi: custom-designed industrial radiators, heat exchangers, HVAC, waste heat recovery and thermal solutions for power, process and industrial applications across Pakistan.">
+<meta name="theme-color" content="#071B32">
+<link rel="icon" href="https://www.maximthermalengg.com/favicon/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/video/hero-poster-1600.webp">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* =========================================================
+   01. TOKENS
+   ========================================================= */
+:root{
+  --white:#FFFFFF;
+  --navy:#071B32;
+  --navy-2:#0C2643;
+  --red:#E31E24;
+  --red-dark:#C1161C;
+  --blue:#0878C9;
+  --light:#F3F6F9;
+  --line:#DCE3EA;
+  --muted:#4A5B6E;
+  --accent:var(--red);
+
+  --f-head:"Montserrat",system-ui,sans-serif;
+  --f-body:"Open Sans",system-ui,sans-serif;
+
+  --container:1320px;
+  --gutter:clamp(16px,3.2vw,40px);
+  --section:clamp(64px,8vw,112px);
+  --header-h:76px;
+
+  --ease:cubic-bezier(.22,.7,.18,1);
+  --t-micro:200ms;
+  --t-content:550ms;
+  --shadow:0 18px 50px -24px rgba(7,27,50,.35);
+}
+
+/* =========================================================
+   02. BASE
+   ========================================================= */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:var(--f-body);font-size:16px;line-height:1.6;color:var(--navy);background:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--navy);color:#fff;padding:10px 16px;font-weight:700}
+.skip:focus{top:12px}
+.container{width:100%;max-width:calc(var(--container) + var(--gutter)*2);margin:0 auto;padding:0 var(--gutter)}
+section[id]{scroll-margin-top:calc(var(--header-h) - 1px)}
+#quote{scroll-margin-top:calc(var(--header-h) + 20px)}
+.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* =========================================================
+   03. TYPOGRAPHY
+   ========================================================= */
+.display{font-family:var(--f-head);font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.015em;line-height:.98;margin:0;color:var(--navy)}
+.display .hl{color:var(--red)}
+.h-section{font-size:clamp(30px,4vw,52px)}
+.eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--f-head);font-weight:800;font-style:italic;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin:0 0 18px}
+.bar{display:inline-flex;height:6px;flex:none;transform:skewX(-24deg)}
+.bar::before{content:"";width:44px;background:var(--red)}
+.bar::after{content:"";width:18px;background:var(--blue);margin-left:3px}
+.lead{font-size:clamp(15px,1.2vw,17px);color:var(--muted);max-width:52ch;margin:0}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 48px;flex-wrap:wrap;margin-bottom:clamp(28px,3.5vw,44px)}
+.section-head .lead{max-width:44ch;padding-left:20px;border-left:2px solid var(--line)}
+
+/* =========================================================
+   04. BUTTONS
+   ========================================================= */
+.btn{--bg:var(--red);display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;font-family:var(--f-head);font-weight:800;font-style:italic;font-size:13.5px;letter-spacing:.04em;text-transform:uppercase;background:var(--bg);color:#fff;border:2px solid var(--bg);transition:background var(--t-micro),border-color var(--t-micro),color var(--t-micro),transform var(--t-micro),box-shadow var(--t-micro);white-space:nowrap}
+.btn .ico{width:18px;height:18px;stroke-width:2;transition:transform var(--t-micro) var(--ease)}
+.btn:hover{--bg:var(--red-dark);box-shadow:0 10px 24px -12px rgba(227,30,36,.8)}
+.btn:hover .ico{transform:translateX(4px)}
+.btn:active{transform:translateY(1px)}
+.btn-outline{background:transparent;color:var(--navy);border-color:var(--navy)}
+.btn-outline:hover{background:var(--navy);color:#fff;box-shadow:none}
+.btn-sm{min-height:42px;padding:0 18px;font-size:12.5px}
+.link-arrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-head);font-weight:800;font-style:italic;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--navy);border-bottom:2px solid var(--blue);padding-bottom:3px;transition:color var(--t-micro),border-color var(--t-micro)}
+.link-arrow:hover{color:var(--red);border-color:var(--red)}
+
+/* =========================================================
+   05. HEADER / NAVIGATION
+   ========================================================= */
+.header{position:sticky;top:0;z-index:100;height:var(--header-h);background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:height .3s var(--ease),background .3s,border-color .3s,box-shadow .3s}
+.header.scrolled{--header-h:66px;background:rgba(255,255,255,.98);border-color:var(--line);box-shadow:0 8px 30px -20px rgba(7,27,50,.35)}
+.header-inner{height:100%;display:flex;align-items:center;gap:28px}
+.brand{display:flex;align-items:center;flex:none;padding-right:28px;position:relative}
+.brand img{height:42px;width:auto;transition:height .3s var(--ease)}
+.header.scrolled .brand img{height:36px}
+.brand::after{content:"";position:absolute;right:0;top:50%;height:34px;width:2px;transform:translateY(-50%);background:linear-gradient(var(--red) 0 60%,var(--blue) 60%)}
+.nav{flex:1;display:flex;justify-content:center}
+.nav-list{display:flex;align-items:center;gap:clamp(14px,2vw,30px);list-style:none;margin:0;padding:0}
+.nav-link{position:relative;display:inline-flex;align-items:center;gap:6px;height:var(--header-h);font-family:var(--f-head);font-weight:700;font-style:italic;font-size:13px;text-transform:uppercase;letter-spacing:.03em;color:var(--navy);transition:color var(--t-micro)}
+.nav-link .ico{width:14px;height:14px;stroke-width:2.2;transition:transform var(--t-micro)}
+.nav-link::after{content:"";position:absolute;left:0;right:0;bottom:calc(50% - 18px);height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav-link:hover,.nav-link.active{color:var(--red)}
+.nav-link:hover::after,.nav-link.active::after{transform:scaleX(1)}
+.has-drop{position:relative}
+.has-drop.open .nav-link .ico{transform:rotate(180deg)}
+.dropdown{position:absolute;left:50%;top:calc(100% - 8px);width:min(640px,80vw);transform:translate(-50%,8px);opacity:0;visibility:hidden;background:#fff;border:1px solid var(--line);border-top:3px solid var(--red);box-shadow:var(--shadow);padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;transition:opacity .2s,transform .25s var(--ease),visibility .2s}
+.has-drop.open .dropdown{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.drop-item{display:flex;align-items:center;gap:12px;padding:10px 10px;font-weight:600;font-size:14px;transition:background var(--t-micro),color var(--t-micro)}
+.drop-item .num{font-family:var(--f-head);font-weight:800;font-style:italic;font-size:12px;color:var(--blue);width:22px}
+.drop-item:hover,.drop-item:focus-visible{background:var(--light);color:var(--red)}
+.header-actions{display:flex;align-items:center;gap:14px;flex:none}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;color:var(--navy);transition:color var(--t-micro),background var(--t-micro)}
+.icon-btn:hover{color:var(--red);background:var(--light)}
+.menu-btn{display:none}
+@media (max-width:1180px){
+  .nav,.header-actions .btn{display:none}
+  .menu-btn{display:grid}
+  .header-actions{margin-left:auto}
+}
+@media (max-width:600px){
+  :root{--header-h:64px}
+  .brand{padding-right:0}.brand::after{display:none}
+  .brand img{height:34px}
+}
+
+/* Mobile drawer */
+.drawer-scrim{position:fixed;inset:0;z-index:140;background:rgba(7,27,50,.55);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:150;width:min(420px,100%);background:#fff;transform:translateX(100%);transition:transform .45s var(--ease);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain}
+body.drawer-open .drawer{transform:none}
+body.drawer-open .drawer-scrim{opacity:1;visibility:visible}
+.drawer-top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 12px 20px;border-bottom:1px solid var(--line)}
+.drawer-top img{height:32px;width:auto}
+.drawer nav{padding:8px 20px}
+.drawer-link,.drawer-acc{display:flex;width:100%;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);font-family:var(--f-head);font-weight:800;font-style:italic;font-size:17px;text-transform:uppercase;color:var(--navy);text-align:left}
+.drawer-acc .ico{transition:transform .25s}
+.drawer-acc[aria-expanded="true"] .ico{transform:rotate(180deg)}
+.drawer-sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease)}
+.drawer-sub.open{grid-template-rows:1fr}
+.drawer-sub>div{overflow:hidden}
+.drawer-sub a{display:block;padding:10px 0 10px 14px;border-left:2px solid var(--line);font-weight:600;font-size:15px;color:var(--muted)}
+.drawer-sub a:hover{color:var(--red);border-color:var(--red)}
+.drawer-foot{margin-top:auto;padding:20px;display:grid;gap:14px;background:var(--light)}
+.drawer-foot a.tel{display:flex;gap:10px;align-items:center;font-weight:700}
+
+/* Search overlay */
+.search{position:fixed;inset:0;z-index:160;background:rgba(7,27,50,.6);display:flex;justify-content:center;align-items:flex-start;padding:min(14vh,120px) 16px 16px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.search.open{opacity:1;visibility:visible}
+.search-box{width:min(680px,100%);background:#fff;box-shadow:var(--shadow);transform:translateY(-12px);transition:transform .3s var(--ease)}
+.search.open .search-box{transform:none}
+.search-field{display:flex;align-items:center;gap:12px;padding:0 12px 0 20px;border-bottom:3px solid var(--red)}
+.search-field input{flex:1;border:0;outline:0;padding:20px 0;font-size:18px;background:transparent;min-width:0}
+.search-results{list-style:none;margin:0;padding:8px;max-height:52vh;overflow:auto}
+.search-results li a{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;font-weight:600}
+.search-results li a span{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.search-results li a:hover,.search-results li a.sel{background:var(--light);color:var(--red)}
+.search-empty{padding:16px 14px;color:var(--muted)}
+
+/* =========================================================
+   06. HERO
+   ========================================================= */
+.hero{position:relative;background:var(--light);overflow:hidden;min-height:min(calc(100vh - var(--header-h)),880px);display:flex;flex-direction:column;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(8,120,201,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(8,120,201,.06) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 30%,transparent 55%);mask-image:linear-gradient(90deg,#000 0,#000 30%,transparent 55%)}
+.hero-media{position:absolute;top:0;right:0;bottom:0;width:100%;overflow:hidden;background:#cfd7df;z-index:-1}
+.hero-media-inner{position:absolute;inset:-6% 0;will-change:transform}
+.hero-media video,.hero-media .poster{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.hero-media .poster{position:absolute;inset:0}
+.hero-fade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(243,246,249,.97) 0%,rgba(243,246,249,.9) 28%,rgba(243,246,249,.55) 42%,rgba(243,246,249,0) 58%)}
+.hero::before{z-index:0}
+.hero-grid{position:relative;flex:1;display:flex;align-items:center;padding-top:clamp(40px,6vh,72px);padding-bottom:150px}
+.hero-copy{width:min(53%,720px)}
+.hero h1{font-size:clamp(38px,4.15vw,68px);margin-bottom:24px}
+.hero h1 .line{display:block;overflow:hidden;padding-right:.08em}
+.hero h1 .line>span{display:inline-block}
+.hero .lead{color:#25384d;font-size:clamp(15px,1.25vw,18px);max-width:44ch;margin-bottom:34px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
+.video-toggle{position:absolute;right:20px;bottom:20px;z-index:3;width:40px;height:40px;display:grid;place-items:center;background:rgba(7,27,50,.55);color:#fff;border:1px solid rgba(255,255,255,.35);transition:background var(--t-micro)}
+.video-toggle:hover{background:var(--red)}
+.video-toggle .ico{width:16px;height:16px;stroke-width:2}
+/* Hotspot */
+.hotspot{position:absolute;left:64%;top:53%;z-index:2}
+.hs-dot{position:relative;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 2px var(--blue),0 0 18px 4px rgba(8,120,201,.75)}
+.hs-dot::before,.hs-dot::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid rgba(8,120,201,.9);animation:pulse 2.4s var(--ease) infinite}
+.hs-dot::after{animation-delay:1.2s}
+@keyframes pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.4);opacity:0}}
+.hs-line{position:absolute;left:0;top:0;width:110px;height:110px;transform:translateY(-100%);overflow:visible;pointer-events:none}
+.hs-line path{stroke:var(--blue);stroke-width:2;fill:none;filter:drop-shadow(0 0 4px rgba(8,120,201,.9))}
+.hs-label{position:absolute;left:110px;top:-110px;transform:translateY(-50%);display:flex;align-items:center;gap:12px;padding:10px 16px 10px 12px;background:rgba(7,27,50,.82);border:1.5px solid var(--blue);box-shadow:0 0 22px -4px rgba(8,120,201,.9),inset 0 0 18px -8px rgba(8,120,201,.9);color:#fff;font-family:var(--f-head);font-weight:800;font-style:italic;font-size:13px;line-height:1.15;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;transition:background var(--t-micro)}
+.hs-label:hover,.hs-label[aria-expanded="true"]{background:rgba(8,120,201,.92)}
+.hs-label .ico{width:28px;height:28px;stroke-width:1.4}
+.hs-pop{position:absolute;right:-60px;top:-76px;width:280px;background:#fff;color:var(--navy);padding:16px 18px;border-top:3px solid var(--blue);box-shadow:var(--shadow);font-size:14px;line-height:1.5;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .25s var(--ease),visibility .2s}
+.hs-pop.open{opacity:1;visibility:visible;transform:none}
+.hs-pop p{margin:0 0 10px}
+/* Feature strip */
+.hero-strip{position:absolute;left:0;right:0;bottom:0;z-index:2}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);width:min(76%,1000px);margin-left:calc(var(--gutter)*-.5);background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:3px solid var(--navy);box-shadow:0 -10px 40px -30px rgba(7,27,50,.6)}
+.strip a{position:relative;display:flex;align-items:center;gap:14px;padding:22px 20px;font-family:var(--f-head);font-weight:800;font-style:italic;font-size:12.5px;line-height:1.2;text-transform:uppercase;color:var(--navy);transition:color var(--t-micro)}
+.strip a+a::before{content:"";position:absolute;left:0;top:24%;bottom:24%;width:1px;background:var(--line)}
+.strip a::after{content:"";position:absolute;left:20px;right:20px;bottom:0;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.strip .ico{width:34px;height:34px;stroke-width:1.3;color:var(--navy);transition:color var(--t-micro),transform var(--t-micro) var(--ease)}
+.strip a:hover{color:#000}
+.strip a:hover .ico{color:var(--red);transform:translateY(-3px)}
+.strip a:hover::after{transform:scaleX(1)}
+@media (max-width:1100px){
+  .hero-copy{width:58%}
+  .strip{width:100%;margin-left:0}
+  .hotspot{left:46%}
+}
+@media (max-width:860px){
+  .hero{min-height:0}
+  .hero-media{position:relative;width:100%;height:clamp(240px,58vw,420px);order:-1;z-index:0}
+  .hero-fade{background:linear-gradient(0deg,var(--light) 0%,rgba(243,246,249,0) 28%)}
+  .hero::before{-webkit-mask-image:none;mask-image:none;top:auto;height:60%}
+  .hero-grid{padding-top:8px;padding-bottom:28px}
+  .hero-copy{width:100%}
+  .hero-strip{position:relative}
+  .strip-wrap{padding:0}
+  .strip{margin-left:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 var(--gutter);background:#fff}
+  .strip::-webkit-scrollbar{display:none}
+  .strip a{flex:0 0 auto;scroll-snap-align:start;padding:18px 18px}
+  .hotspot{left:52%;top:58%}
+  .hs-line{width:60px;height:60px}
+  .hs-label{left:60px;top:-60px;font-size:11px;padding:7px 12px 7px 9px}
+  .hs-label .ico{width:20px;height:20px}
+  .hs-pop{right:-40px;top:-30px;width:250px}
+  .video-toggle{bottom:auto;top:14px;right:14px}
+}
+@media (max-width:480px){
+  .hero-ctas .btn{flex:1 1 100%}
+  .hotspot{left:42%}
+  .hs-pop{right:-70px;width:min(250px,78vw)}
+}
+
+/* =========================================================
+   07. SERVICES SLIDER
+   ========================================================= */
+.solutions{background:linear-gradient(180deg,#EAF0F5 0%,var(--light) 100%);padding:var(--section) 0 calc(var(--section) - 16px);position:relative}
+.sol-head{flex-wrap:nowrap;align-items:flex-end}
+.sol-head .h-section{font-size:clamp(30px,3.3vw,48px)}
+@media (min-width:1101px){.sol-head .h-section{white-space:nowrap}}
+.sol-head .lead{flex:1 1 260px;font-size:14.5px;margin-bottom:4px}
+.sol-head .sol-controls{margin-bottom:2px}
+@media (max-width:1100px){.sol-head{flex-wrap:wrap}.sol-head .lead{flex-basis:100%;order:3}}
+.sol-controls{display:flex;align-items:center;gap:18px}
+.counter{font-family:var(--f-head);font-weight:900;font-style:italic;font-size:26px;color:var(--accent);transition:color .4s;min-width:80px;text-align:right}
+.counter .total{color:#9AA8B6;font-size:18px}
+.arrow-btn{width:50px;height:50px;display:grid;place-items:center;background:#fff;border:1.5px solid var(--line);color:var(--navy);transition:background var(--t-micro),color var(--t-micro),border-color var(--t-micro)}
+.arrow-btn:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.arrow-btn .ico{width:20px;height:20px;stroke-width:2}
+.slider{position:relative;outline:none}
+.slider:focus-visible{outline:2px solid var(--blue);outline-offset:6px}
+.stage{display:grid;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;background:#fff;box-shadow:var(--shadow)}
+.stage.dragging{cursor:grabbing}
+.slide{grid-area:1/1;display:grid;grid-template-rows:1fr auto;opacity:0;visibility:hidden;transition:opacity .6s var(--ease),transform .7s var(--ease),visibility 0s .7s;--accent:var(--red)}
+.slide.is-active{opacity:1;visibility:visible;transition:opacity .6s var(--ease),transform .7s var(--ease),visibility 0s;z-index:1}
+.slide-body{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);min-height:500px}
+.slide-copy{position:relative;padding:clamp(28px,3.6vw,52px) clamp(24px,3.4vw,52px);display:flex;flex-direction:column;justify-content:center}
+.slide-num{display:flex;align-items:center;gap:12px;font-family:var(--f-head);font-weight:800;font-style:italic;font-size:13px;letter-spacing:.08em;color:var(--muted);margin-bottom:14px}
+.slide-num b{color:var(--accent);font-size:15px}
+.slide-num::after{content:"";width:46px;height:3px;background:var(--accent)}
+.slide h3{font-size:clamp(34px,4vw,58px);margin-bottom:16px}
+.slide h3 .acc{color:var(--accent);display:block}
+.slide-desc{color:var(--muted);margin:0 0 24px;max-width:46ch;font-size:15.5px}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:16px 22px;list-style:none;margin:0 0 30px;padding:0}
+.features li{display:flex;align-items:center;gap:12px;font-family:var(--f-head);font-weight:700;font-style:italic;font-size:13.5px;line-height:1.25;color:var(--navy)}
+.features .f-ico{width:42px;height:42px;flex:none;display:grid;place-items:center;border:1.5px solid var(--navy);border-radius:50%;color:var(--navy);transition:border-color .3s,color .3s}
+.features li:hover .f-ico{border-color:var(--accent);color:var(--accent)}
+.features .ico{width:21px;height:21px;stroke-width:1.5}
+.slide-ctas{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.slide-visual{position:relative;overflow:hidden;background:var(--light)}
+.slide-visual::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent);z-index:3}
+.slide-visual .bp{position:absolute;inset:0;width:100%;height:100%;z-index:0;color:var(--blue);opacity:.35;pointer-events:none}
+.slide-visual img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;transform:scale(1.07);transition:transform 1.2s var(--ease)}
+.slide-visual.cutout{background:#fff;background-image:linear-gradient(rgba(8,120,201,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(8,120,201,.07) 1px,transparent 1px);background-size:32px 32px}
+.slide-visual.cutout img{object-fit:contain;padding:9% 6% 12%;mix-blend-mode:multiply}
+.slide-visual.photo .bp{display:none}
+.slide-visual.photo::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(7,27,50,.35),rgba(7,27,50,0) 40%)}
+.slide.is-active .slide-visual img{transform:scale(1)}
+.tech-tag{position:absolute;z-index:4;display:flex;flex-direction:column;gap:2px;padding:9px 14px;background:rgba(255,255,255,.94);border-left:3px solid var(--accent);font-size:12.5px;line-height:1.35;max-width:min(300px,70%);box-shadow:0 8px 24px -14px rgba(7,27,50,.5)}
+.tech-tag small{font-family:var(--f-head);font-weight:800;font-style:italic;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.tech-tag.t1{top:22px;right:22px}
+.tech-tag.t2{bottom:22px;left:26px}
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);background:var(--navy);color:#fff}
+.benefits div{display:flex;align-items:center;gap:14px;padding:18px 22px;font-family:var(--f-head);font-weight:700;font-style:italic;font-size:12.5px;line-height:1.25;text-transform:uppercase;letter-spacing:.02em;position:relative}
+.benefits div+div::before{content:"";position:absolute;left:0;top:28%;bottom:28%;width:1px;background:rgba(255,255,255,.18)}
+.benefits .ico{width:28px;height:28px;stroke-width:1.3;color:var(--accent);filter:brightness(1.25)}
+/* staged content entrance */
+.slide .anim{opacity:0;transform:translateY(22px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.slide.is-active .anim{opacity:1;transform:none}
+.slide.is-active .anim:nth-child(1){transition-delay:.12s}
+.slide.is-active .anim:nth-child(2){transition-delay:.2s}
+.slide.is-active .anim:nth-child(3){transition-delay:.28s}
+.slide.is-active .anim:nth-child(4){transition-delay:.36s}
+.slide.is-active .anim:nth-child(5){transition-delay:.44s}
+.slider-foot{display:flex;align-items:center;gap:24px;margin-top:22px}
+.progress{position:relative;height:3px;background:#D3DCE5;flex:0 0 160px;overflow:hidden}
+.progress span{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+.pager{display:flex;gap:4px;flex:1;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.pager button{position:relative;display:flex;align-items:center;gap:8px;padding:10px 10px;font-family:var(--f-head);font-weight:700;font-style:italic;font-size:12px;text-transform:uppercase;color:#7A8A9B;transition:color var(--t-micro)}
+.pager button b{font-weight:900;font-size:12px}
+.pager button::after{content:"";position:absolute;left:10px;right:10px;bottom:2px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.pager button:hover{color:var(--navy)}
+.pager button[aria-selected="true"]{color:var(--navy)}
+.pager button[aria-selected="true"]::after{transform:scaleX(1)}
+.pager .p-name{display:none}
+.pager button[aria-selected="true"] .p-name{display:inline}
+.autoplay-btn{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:8px 6px}
+.autoplay-btn:hover{color:var(--navy)}
+.autoplay-btn .ico{width:16px;height:16px;stroke-width:2}
+@media (max-width:1100px){
+  .slide-body{grid-template-columns:1fr 1fr;min-height:0}
+  .benefits{grid-template-columns:repeat(2,1fr)}
+  .benefits div:nth-child(3)::before{display:none}
+  .pager .p-name{display:none!important}
+}
+@media (max-width:780px){
+  .solutions .section-head{flex-direction:column;align-items:flex-start}
+  .sol-controls{width:100%;justify-content:space-between}
+  .counter{text-align:left;order:-1;margin-right:auto}
+  .slide-body{grid-template-columns:1fr}
+  .slide-visual{order:-1;aspect-ratio:16/10}
+  .slide-visual::before{left:0;right:0;top:auto;bottom:0;width:auto;height:4px}
+  .features{grid-template-columns:1fr;gap:12px}
+  .tech-tag.t2{display:none}
+  .tech-tag.t1{top:12px;right:12px;font-size:11.5px;padding:7px 10px}
+  .benefits div{padding:14px 14px;font-size:11px;gap:10px}
+  .benefits .ico{width:22px;height:22px}
+  .slider-foot{flex-wrap:wrap;gap:12px}
+  .progress{flex:1 1 100%;order:-1}
+  .slide-copy{justify-content:flex-start}
+  .pager{gap:0;flex-wrap:nowrap;justify-content:space-between}
+  .pager button{padding:12px 4px;min-width:30px;justify-content:center}
+  .pager button::after{left:4px;right:4px}
+  .autoplay-btn span{display:none}
+}
+
+/* =========================================================
+   08. INDUSTRIES
+   ========================================================= */
+.industries{padding:var(--section) 0;background:#fff}
+.ind-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.ind-card{position:relative;display:flex;flex-direction:column;background:var(--navy);border:1px solid #0E2A49;color:#fff;overflow:hidden}
+.ind-img{position:relative;aspect-ratio:4/3.4;overflow:hidden}
+.ind-img img{width:100%;height:100%;object-fit:cover;filter:brightness(.92) saturate(.95);transition:transform .7s var(--ease),filter .4s}
+.ind-label{display:flex;align-items:center;gap:12px;padding:16px 16px 18px;min-height:74px;position:relative;font-family:var(--f-head);font-weight:800;font-style:italic;font-size:13px;line-height:1.2;text-transform:uppercase;letter-spacing:.02em}
+.ind-label .ico{width:30px;height:30px;stroke-width:1.3;color:#fff;transition:transform .35s var(--ease),color .3s}
+.ind-label::after{content:"";position:absolute;left:16px;bottom:10px;width:34px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.ind-card:hover .ind-img img{transform:scale(1.07);filter:brightness(1.04) saturate(1.05)}
+.ind-card:hover .ind-label .ico{transform:translateY(-3px);color:#ff6b70}
+.ind-card:hover .ind-label::after{transform:scaleX(1)}
+.ind-card p{position:absolute;left:0;right:0;top:0;margin:0;padding:12px 14px;font-size:12.5px;line-height:1.45;background:linear-gradient(180deg,rgba(7,27,50,.88),rgba(7,27,50,0));opacity:0;transform:translateY(-8px);transition:opacity .3s,transform .35s var(--ease)}
+.ind-card:hover p,.ind-card:focus-within p{opacity:1;transform:none}
+@media (max-width:1100px){.ind-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){
+  .ind-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(var(--gutter)*-1);padding:0 var(--gutter) 6px;scrollbar-width:none}
+  .ind-grid::-webkit-scrollbar{display:none}
+  .ind-card{flex:0 0 66%;scroll-snap-align:start}
+  .ind-card p{display:none}
+}
+.scroll-hint{display:none;margin-top:12px;font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+@media (max-width:640px){.scroll-hint{display:flex;align-items:center;gap:8px}}
+
+/* =========================================================
+   09. WASTE HEAT RECOVERY DEMO
+   ========================================================= */
+.whr{position:relative;padding:var(--section) 0;background:var(--light);overflow:hidden}
+.whr::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(7,27,50,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(7,27,50,.045) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+.whr-grid{position:relative;display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);gap:clamp(28px,4vw,56px);align-items:start}
+.whr h2{margin-bottom:18px}
+.whr .lead{margin-bottom:32px}
+.ctrl{margin-bottom:26px}
+.ctrl-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.ctrl label{display:flex;align-items:center;gap:10px;font-family:var(--f-head);font-weight:800;font-style:italic;font-size:12.5px;text-transform:uppercase;letter-spacing:.03em}
+.ctrl label .ico{width:24px;height:24px}
+.ctrl .val{min-width:96px;text-align:center;padding:8px 10px;background:#fff;border:1px solid var(--line);font-family:var(--f-head);font-weight:800;font-style:italic;font-size:15px}
+input[type=range]{--p:50%;--c:var(--red);-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:linear-gradient(90deg,var(--c) var(--p),#D3DCE5 var(--p))}
+input[type=range]::-moz-range-track{height:6px;background:linear-gradient(90deg,var(--c) var(--p),#D3DCE5 var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#fff;border:3px solid var(--c);box-shadow:0 4px 12px -4px rgba(7,27,50,.5);transition:transform var(--t-micro)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--c);box-shadow:0 4px 12px -4px rgba(7,27,50,.5)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
+.range-scale{display:flex;justify-content:space-between;font-size:11.5px;color:#7A8A9B;margin-top:2px}
+.whr-ico-hot{color:var(--red)}.whr-ico-flow{color:var(--blue)}
+.assume{margin-top:8px;border-top:1px solid var(--line);padding-top:16px;font-size:13.5px;color:var(--muted)}
+.assume summary{cursor:pointer;font-family:var(--f-head);font-weight:800;font-style:italic;text-transform:uppercase;font-size:12px;letter-spacing:.05em;color:var(--navy);list-style:none;display:flex;align-items:center;gap:8px}
+.assume summary::-webkit-details-marker{display:none}
+.assume summary .ico{width:16px;height:16px;transition:transform .25s}
+.assume[open] summary .ico{transform:rotate(180deg)}
+.assume ul{margin:12px 0 0;padding-left:18px}
+.assume li{margin-bottom:4px}
+.assume code{font-size:12.5px;background:#fff;padding:1px 5px;border:1px solid var(--line)}
+.whr-right{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:20px;align-items:stretch}
+.diagram{position:relative;background:#fff;border:1px solid var(--line);padding:10px}
+.diagram svg{width:100%;height:auto}
+.diagram .dg-text{font-family:var(--f-head);font-weight:800;font-style:italic;font-size:13px;text-transform:uppercase}
+.diagram .dg-small{font-family:var(--f-body);font-size:11px;fill:#6A7B8C}
+.flow{stroke-dasharray:10 14;animation:flow var(--dur,1.2s) linear infinite}
+.flow.rev{animation-direction:reverse}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.tube-flow{stroke-dasharray:6 10;animation:flow var(--dur,1.2s) linear infinite}
+.results{display:flex;flex-direction:column;gap:14px}
+.results-tag{align-self:flex-start;background:var(--navy);color:#fff;font-family:var(--f-head);font-weight:900;font-style:italic;font-size:13px;letter-spacing:.06em;padding:8px 18px;transform:skewX(-14deg)}
+.results-tag span{display:inline-block;transform:skewX(14deg)}
+.result{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);padding:16px 16px;position:relative}
+.result::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red)}
+.result.blue::before{background:var(--blue)}
+.result .ico{width:34px;height:34px;color:var(--red);stroke-width:1.4}
+.result.blue .ico{color:var(--blue)}
+.result small{display:block;font-family:var(--f-head);font-weight:800;font-style:italic;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--navy)}
+.result strong{display:block;font-family:var(--f-head);font-weight:900;font-style:italic;font-size:32px;line-height:1.05;color:var(--red);font-variant-numeric:tabular-nums}
+.result.blue strong{color:var(--blue)}
+.result-sub{background:#fff;border:1px solid var(--line);padding:14px 16px;font-size:13px;color:var(--muted);display:grid;gap:8px}
+.result-sub div{display:flex;justify-content:space-between;gap:8px}
+.result-sub b{color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
+.disclaimer{font-size:12px;color:#6A7B8C;line-height:1.5;margin:0}
+.whr-note{grid-column:1/-1;font-size:12.5px;color:var(--muted);margin:0}
+@media (max-width:1180px){.whr-grid{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .whr-right{grid-template-columns:1fr}
+  .results{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .results-tag,.result-sub,.disclaimer{grid-column:1/-1}
+  .result{flex-direction:column;align-items:flex-start;gap:6px;padding:14px}
+  .result strong{font-size:26px}
+  .result .ico{width:26px;height:26px}
+}
+
+/* =========================================================
+   10. MAXIM ADVANTAGE
+   ========================================================= */
+.advantage{position:relative;background:var(--navy);color:#fff;overflow:hidden;padding:clamp(56px,6vw,88px) 0}
+.advantage .bp-bg{position:absolute;right:-60px;top:50%;width:min(760px,70%);transform:translateY(-50%);color:#5FA8E6;opacity:.1;pointer-events:none}
+.adv-grid{position:relative;display:grid;grid-template-columns:1.15fr repeat(4,1fr);align-items:stretch}
+.adv-title{display:flex;flex-direction:column;justify-content:center;padding-right:clamp(20px,3vw,48px);position:relative}
+.adv-title .display{color:#fff;font-size:clamp(32px,3.4vw,50px)}
+.adv-title .display .hl{display:inline-block;background:var(--red);color:#fff;padding:2px 14px 4px 10px;margin-top:6px}
+.adv-title .eyebrow{color:#9DB3CA}
+.adv-title .slash{position:absolute;right:34px;top:18%;bottom:18%;width:3px;background:var(--red);transform:skewX(-14deg);transform-origin:center}
+.adv-col{padding:10px clamp(16px,2vw,30px);border-left:1px solid rgba(255,255,255,.14)}
+.adv-col .ico{width:46px;height:46px;stroke-width:1.2;color:#fff;margin-bottom:18px}
+.adv-col h3{margin:0 0 10px;font-family:var(--f-head);font-weight:800;font-style:italic;font-size:16px;text-transform:uppercase;letter-spacing:.02em}
+.adv-col p{margin:0;color:#B8C6D6;font-size:14.5px;line-height:1.6}
+.adv-col .rule{display:block;width:28px;height:2px;background:var(--red);margin-bottom:16px;transform-origin:left}
+@media (max-width:1180px){
+  .adv-grid{grid-template-columns:repeat(4,1fr);row-gap:34px}
+  .adv-title{grid-column:1/-1;padding-right:0}
+  .adv-title .slash{display:none}
+  .adv-col:nth-child(2){border-left:0;padding-left:0}
+}
+@media (max-width:760px){
+  .adv-grid{grid-template-columns:1fr 1fr}
+  .adv-col{border-left:0;padding:0;border-top:1px solid rgba(255,255,255,.14);padding-top:22px}
+}
+@media (max-width:480px){.adv-grid{grid-template-columns:1fr}}
+
+/* =========================================================
+   11. PROJECTS
+   ========================================================= */
+.projects{padding:var(--section) 0;background:#fff}
+.proj-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:start}
+.proj-feature{position:relative;background:var(--light);border:1px solid var(--line)}
+.proj-feature .pf-img{position:relative;background:#fff;background-image:linear-gradient(rgba(8,120,201,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(8,120,201,.07) 1px,transparent 1px);background-size:28px 28px}
+.proj-feature img{width:100%;height:auto;mix-blend-mode:multiply;padding:24px}
+.proj-feature figcaption{padding:20px 22px 24px;border-top:3px solid var(--blue)}
+.proj-feature figcaption small{display:block;font-family:var(--f-head);font-weight:800;font-style:italic;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.proj-feature figcaption strong{font-family:var(--f-head);font-weight:800;font-style:italic;font-size:18px;text-transform:uppercase;line-height:1.2}
+.proj-list{list-style:none;margin:0;padding:0;border-top:2px solid var(--navy)}
+.proj-list li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 4px;border-bottom:1px solid var(--line);transition:background var(--t-micro),padding var(--t-micro)}
+.proj-list li:hover{background:var(--light);padding-left:12px}
+.proj-list .n{font-family:var(--f-head);font-weight:900;font-style:italic;font-size:15px;color:var(--red)}
+.proj-list h3{margin:0;font-family:var(--f-head);font-weight:800;font-style:italic;font-size:15.5px;text-transform:uppercase;line-height:1.25}
+.proj-list p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.proj-list .cat{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);border:1px solid #BFD9EF;padding:5px 9px;white-space:nowrap}
+@media (max-width:900px){.proj-grid{grid-template-columns:1fr}}
+@media (max-width:520px){.proj-list li{grid-template-columns:36px minmax(0,1fr)}.proj-list .cat{grid-column:2;justify-self:start}}
+
+/* =========================================================
+   12. CONTACT CTA + FORM
+   ========================================================= */
+.contact{position:relative;background:#E8EEF4;overflow:hidden}
+.cta-band{position:relative;padding:clamp(48px,6vw,80px) 0 clamp(36px,4vw,56px)}
+.cta-band .skyline{position:absolute;right:0;bottom:0;width:min(520px,46%);color:var(--blue);opacity:.5;pointer-events:none}
+.cta-row{position:relative;display:flex;align-items:center;gap:clamp(20px,4vw,56px);flex-wrap:wrap}
+.cta-row h2{font-size:clamp(28px,3.4vw,46px);padding-right:clamp(20px,3vw,48px);border-right:2px solid var(--red)}
+.cta-row p{margin:0;max-width:40ch;color:#2D4258}
+@media (max-width:860px){.cta-row h2{border-right:0;padding-right:0}}
+.contact-grid{position:relative;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0;background:#fff;box-shadow:var(--shadow);margin-bottom:var(--section)}
+.contact-info{background:var(--navy);color:#fff;padding:clamp(28px,3vw,44px)}
+.contact-info h3{margin:0 0 22px;font-family:var(--f-head);font-weight:900;font-style:italic;font-size:22px;text-transform:uppercase}
+.ci-item{display:flex;gap:14px;padding:14px 0;border-top:1px solid rgba(255,255,255,.12);font-size:14.5px;color:#C9D5E2}
+.ci-item .ico{color:var(--red);margin-top:2px}
+.ci-item b{display:block;color:#fff;font-family:var(--f-head);font-style:italic;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.ci-item a:hover{color:#fff;text-decoration:underline}
+.form{padding:clamp(28px,3vw,44px);display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-family:var(--f-head);font-weight:800;font-style:italic;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+.field label i{color:var(--red);font-style:normal}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);background:var(--light);padding:13px 14px;font-size:15px;border-radius:0;transition:border-color var(--t-micro),background var(--t-micro)}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--blue);background:#fff}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--red)}
+.field .err{font-size:12px;color:var(--red);min-height:0}
+.form-foot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.form-foot p{margin:0;font-size:12.5px;color:var(--muted);max-width:46ch}
+.form-status{grid-column:1/-1;display:none;padding:14px 16px;background:#EAF5EE;border-left:3px solid #1E8E4E;font-size:14px}
+.form-status.show{display:block}
+@media (max-width:900px){.contact-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.form{grid-template-columns:1fr}.form-foot .btn{width:100%}}
+
+/* =========================================================
+   13. FOOTER
+   ========================================================= */
+.footer{position:relative;background:var(--navy);color:#B8C6D6;font-size:14px}
+.footer::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--red) 0 62%,var(--blue) 62%)}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:36px;padding-top:clamp(48px,5vw,72px);padding-bottom:40px}
+.foot-brand img{height:44px;width:auto;margin-bottom:18px}
+.foot-brand p{margin:0 0 20px;max-width:36ch}
+.foot-brand svg{width:200px;color:#3D6A95;opacity:.8}
+.foot-col h4{margin:0 0 16px;font-family:var(--f-head);font-weight:800;font-style:italic;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#fff}
+.foot-col ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.foot-col a{transition:color var(--t-micro)}
+.foot-col a:hover{color:#fff}
+.foot-contact li{display:flex;gap:12px}
+.foot-contact .ico{width:18px;height:18px;color:var(--red);margin-top:3px}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px;border-top:1px solid rgba(255,255,255,.12);font-size:13px}
+.foot-bottom nav{display:flex;gap:18px}
+.foot-bottom button{font-size:13px;color:#B8C6D6}
+.foot-bottom button:hover{color:#fff}
+@media (max-width:980px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.foot-grid{grid-template-columns:1fr;gap:28px}}
+
+/* Dialogs */
+dialog.modal{border:0;padding:0;max-width:min(560px,calc(100% - 32px));width:100%;box-shadow:var(--shadow);color:var(--navy)}
+dialog.modal::backdrop{background:rgba(7,27,50,.6)}
+.modal-in{padding:28px 28px 24px;border-top:4px solid var(--red)}
+.modal-in h3{margin:0 0 12px;font-family:var(--f-head);font-weight:900;font-style:italic;text-transform:uppercase;font-size:22px}
+.modal-in p{font-size:14.5px;color:var(--muted)}
+.modal-close{position:absolute;right:10px;top:10px}
+
+/* =========================================================
+   14. REVEAL STATES (only hidden while JS animation is ready)
+   ========================================================= */
+.js.gsap-ready [data-reveal]{opacity:0}
+.js .hero-in{opacity:0}
+.js.no-anim .hero-in,.js.no-anim [data-reveal]{opacity:1!important}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .js .hero-in,.js.gsap-ready [data-reveal]{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- =========================================================
+     ICON SPRITE (thin line icons)
+     ========================================================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-radiator" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1" pathLength="1"/><path d="M6.5 5v14M10 5v14M13.5 5v14M17 5v14M1.5 8.5H3M1.5 15.5H3M21 8.5h1.5M21 15.5h1.5" pathLength="1"/></symbol>
+    <symbol id="i-hx" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="8" rx="1" pathLength="1"/><path d="M3 9v6M21 9v6M3 12h2M19 12h2M8 8V5h2.5M16 16v3h-2.5M7.5 11h9M7.5 13h9" pathLength="1"/></symbol>
+    <symbol id="i-plate" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1" pathLength="1"/><path d="M9 7v10M12 7v10M15 7v10M4 5h2M4 19h2M18 5h2M18 19h2" pathLength="1"/></symbol>
+    <symbol id="i-coil" viewBox="0 0 24 24"><path d="M2 6h15a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h15" pathLength="1"/><path d="M8 4v4M12 4v4M12 16v4M16 16v4" pathLength="1"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" pathLength="1"/><circle cx="12" cy="12" r="7" pathLength="1"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" pathLength="1"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2.5c1 3.6 5.5 5.6 5.5 10.5a5.5 5.5 0 0 1-11 0c0-2.6 1.4-4 2.6-5.3.3 1.7 1 2.6 2 3.2C11 8 12 5.5 12 2.5z" pathLength="1"/><path d="M12 20a2.2 2.2 0 0 1-2.2-2.2c0-1.4 1.2-2.2 2.2-3.6 1 1.4 2.2 2.2 2.2 3.6A2.2 2.2 0 0 1 12 20z" pathLength="1"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4.5 19.5C4.5 11 10 5 20 4c-.6 10-6.4 15.5-15.5 15.5z" pathLength="1"/><path d="M4.5 19.5C8 15 11.5 12 16 9.5" pathLength="1"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z" pathLength="1"/></symbol>
+    <symbol id="i-excavator" viewBox="0 0 24 24"><path d="M2 17h12M3 20h10a1.5 1.5 0 0 0 0-3H3a1.5 1.5 0 0 0 0 3z" pathLength="1"/><path d="M4 17v-5h6l1 5M10 12l4-6 6 3-1.5 4.5M18.5 13.5 21 17h-4z" pathLength="1"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 16V7h11l2 4h6v5zM2 16h19" pathLength="1"/><circle cx="6" cy="18" r="2" pathLength="1"/><circle cx="17" cy="18" r="2" pathLength="1"/></symbol>
+    <symbol id="i-generator" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1" pathLength="1"/><path d="M6 18v2M18 18v2M6.5 10h5M6.5 13h5" pathLength="1"/><circle cx="16" cy="12" r="2.6" pathLength="1"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.3 5.2L3 17.9V21h3.1l6.4-6.4a4 4 0 0 0 5.2-5.3l-2.6 2.6-2.4-.6-.6-2.4z" pathLength="1"/></symbol>
+    <symbol id="i-fan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" pathLength="1"/><circle cx="12" cy="12" r="1.6" pathLength="1"/><path d="M12 10.4c-.4-3 .6-5.4 2.6-5.4 2 0 1.8 3.4-1.4 5.8M13.5 12.6c2.8 1.2 4.3 3.3 3.3 5-1 1.7-3.9.1-4.6-3.6M10.5 12.8c-2.4 1.8-5 2-6 .3-1-1.7 2-3.3 5.8-2.1" pathLength="1"/></symbol>
+    <symbol id="i-duct" viewBox="0 0 24 24"><path d="M2 6h11a5 5 0 0 1 5 5v11M2 12h9a1 1 0 0 1 1 1v9" pathLength="1"/><path d="M2 4.5v9M10.5 22h9" pathLength="1"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.5 7l17 10M3.5 17l17-10M9 3.5l3 2 3-2M9 20.5l3-2 3 2M3 10.5l3.2-.4-.9-3.1M21 13.5l-3.2.4.9 3.1" pathLength="1"/></symbol>
+    <symbol id="i-tower" viewBox="0 0 24 24"><path d="M7 21c1.2-5.5 1.2-11.5 0-17h10c-1.2 5.5-1.2 11.5 0 17z" pathLength="1"/><path d="M4.5 21h15M8 9h8M9.5 2.5c0 .8 1 .8 1 1.5M13.5 2.5c0 .8 1 .8 1 1.5" pathLength="1"/></symbol>
+    <symbol id="i-boiler" viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="15" rx="2" pathLength="1"/><path d="M9 2.5V6M15 2.5V6M12 11c1.5 1.7 3 2.6 3 4.3a3 3 0 0 1-6 0c0-1.7 1.5-2.6 3-4.3z" pathLength="1"/></symbol>
+    <symbol id="i-steam" viewBox="0 0 24 24"><path d="M6.5 21c-2-2 2-4 0-6s2-4 0-6 2-4 0-6M12 21c-2-2 2-4 0-6s2-4 0-6 2-4 0-6M17.5 21c-2-2 2-4 0-6s2-4 0-6 2-4 0-6" pathLength="1"/></symbol>
+    <symbol id="i-economizer" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="1" pathLength="1"/><path d="M3.5 8.5h11a2.3 2.3 0 0 1 0 4.6h-5a2.3 2.3 0 0 0 0 4.6h11" pathLength="1"/></symbol>
+    <symbol id="i-beam" viewBox="0 0 24 24"><path d="M4 4h16M4 20h16M12 4v16M8 4v2.5M16 4v2.5M8 17.5V20M16 17.5V20" pathLength="1"/></symbol>
+    <symbol id="i-weld" viewBox="0 0 24 24"><path d="M3 21l7.5-7.5M10.5 13.5l3-3 2 2-3 3zM15.5 8.5 18 6M19 2.5v2M21.5 5h-2M21 9l-1.4-1.4M14.5 3l1.4 1.4" pathLength="1"/><path d="M3 21h9" pathLength="1"/></symbol>
+    <symbol id="i-pipe" viewBox="0 0 24 24"><path d="M2 8h9a5 5 0 0 1 5 5v9M2 14h7a1 1 0 0 1 1 1v7" pathLength="1"/><path d="M2 6v10M8.5 22H17.5M16 6h6M19 3v6" pathLength="1"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.5S18.5 9.5 18.5 14a6.5 6.5 0 0 1-13 0C5.5 9.5 12 2.5 12 2.5z" pathLength="1"/><path d="M9 14.5a3 3 0 0 0 3 3" pathLength="1"/></symbol>
+    <symbol id="i-hydraulic" viewBox="0 0 24 24"><rect x="2.5" y="9" width="12" height="6" rx="1" pathLength="1"/><path d="M14.5 12h7M21.5 9v6M6 9V5.5h3.5M6 15v3.5h3.5M10 11v2" pathLength="1"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z" pathLength="1"/><path d="M3.5 7.3 12 12l8.5-4.7M12 12v9.5" pathLength="1"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2" pathLength="1"/><path d="M11 6.3 5 21M13 6.3 19 21M7.5 15c3 1.3 6 1.3 9 0" pathLength="1"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5z" pathLength="1"/><path d="M2 12.5l10 5 10-5M2 16.5l10 5 10-5" pathLength="1"/></symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2" pathLength="1"/><rect x="3" y="14" width="4" height="6" rx="1" pathLength="1"/><rect x="17" y="14" width="4" height="6" rx="1" pathLength="1"/><path d="M19 20c0 1.3-1.3 2-3 2h-3" pathLength="1"/></symbol>
+    <symbol id="i-factory" viewBox="0 0 24 24"><path d="M2 21V10l6 4v-4l6 4V4h5v17zM1 21h22" pathLength="1"/><path d="M6 17.5h2M11 17.5h2M16 17.5h1.5" pathLength="1"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V4.5L12 3v18M12 8h8v13M2 21h20" pathLength="1"/><path d="M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2" pathLength="1"/></symbol>
+    <symbol id="i-derrick" viewBox="0 0 24 24"><path d="M7.5 21 12 3l4.5 18M9.6 13.5h4.8M10.7 8.5h2.6M4.5 21h15M8.5 17.5l7-4M15.5 17.5l-7-4" pathLength="1"/></symbol>
+    <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M10 13.6V5a2 2 0 0 1 4 0v8.6a4 4 0 1 1-4 0z" pathLength="1"/><path d="M12 9v7.5M16.5 6h2.5M16.5 9h2" pathLength="1"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3.5 18a9 9 0 1 1 17 0" pathLength="1"/><path d="M12 14l4.2-5" pathLength="1"/><circle cx="12" cy="14" r="1.3" pathLength="1"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5l8 3v6c0 5-3.5 8.6-8 10-4.5-1.4-8-5-8-10v-6z" pathLength="1"/><path d="M8.5 12l2.5 2.5 4.5-5" pathLength="1"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h3.5l2 5L8 9.5a11.5 11.5 0 0 0 6.5 6.5L16 13.5l5 2V19a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8.2 19z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/></symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M20 12H4M10 6l-6 6 6 6"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h12"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+    <symbol id="i-aircooled" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12.5"/><circle cx="16" cy="16" r="2"/><path d="M16 14c-.5-4 .8-7.5 3.5-7.5s2.4 4.5-1.8 7.6M17.8 16.8c3.7 1.6 5.8 4.4 4.4 6.7-1.3 2.3-5.2.1-6.1-4.8M14.1 17.1c-3.2 2.4-6.6 2.7-8 .4-1.3-2.3 2.6-4.4 7.7-2.8"/></symbol>
+  </defs>
+</svg>
+
+<!-- =========================================================
+     HEADER
+     ========================================================= -->
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Maxim Thermal Engineering — back to top">
+      <img src="assets/img/logo-dark.webp" alt="Maxim Thermal Engineering" width="900" height="208">
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul class="nav-list">
+        <li class="has-drop" id="solDrop">
+          <a class="nav-link" href="#solutions" data-nav="solutions" aria-haspopup="true" aria-expanded="false" id="solToggle">Solutions <svg class="ico"><use href="#i-chev"/></svg></a>
+          <div class="dropdown" id="solMenu" role="menu" aria-label="Solutions"></div>
+        </li>
+        <li><a class="nav-link" href="#industries" data-nav="industries">Industries</a></li>
+        <li><a class="nav-link" href="#heat-recovery" data-nav="heat-recovery">Heat Recovery</a></li>
+        <li><a class="nav-link" href="#why-maxim" data-nav="why-maxim">Why Maxim</a></li>
+        <li><a class="nav-link" href="#projects" data-nav="projects">Projects</a></li>
+        <li><a class="nav-link" href="#contact" data-nav="contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="Search the site"><svg class="ico"><use href="#i-search"/></svg></button>
+      <a class="btn btn-sm" href="#quote" data-quote>Request a Quote <svg class="ico"><use href="#i-arrow-r"/></svg></a>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg class="ico"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile drawer -->
+<div class="drawer-scrim" id="drawerScrim"></div>
+<aside class="drawer" id="drawer" aria-label="Mobile menu" aria-hidden="true" inert>
+  <div class="drawer-top">
+    <img src="assets/img/logo-dark.webp" alt="Maxim Thermal Engineering" width="900" height="208">
+    <button class="icon-btn" id="drawerClose" aria-label="Close menu"><svg class="ico"><use href="#i-close"/></svg></button>
+  </div>
+  <nav aria-label="Mobile">
+    <button class="drawer-acc" aria-expanded="false" aria-controls="drawerSol">Solutions <svg class="ico"><use href="#i-chev"/></svg></button>
+    <div class="drawer-sub" id="drawerSol"><div id="drawerSolList"></div></div>
+    <a class="drawer-link" href="#industries">Industries</a>
+    <a class="drawer-link" href="#heat-recovery">Heat Recovery</a>
+    <a class="drawer-link" href="#why-maxim">Why Maxim</a>
+    <a class="drawer-link" href="#projects">Projects</a>
+    <a class="drawer-link" href="#contact">Contact</a>
+  </nav>
+  <div class="drawer-foot">
+    <a class="tel" href="tel:+923312448064"><svg class="ico"><use href="#i-phone"/></svg> +92 331 2448064</a>
+    <a class="btn" href="#quote" data-quote>Request a Quote <svg class="ico"><use href="#i-arrow-r"/></svg></a>
+  </div>
+</aside>
+
+<!-- Search -->
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="Search" aria-hidden="true">
+  <div class="search-box">
+    <div class="search-field">
+      <svg class="ico"><use href="#i-search"/></svg>
+      <input id="searchInput" type="search" placeholder="Search solutions, industries, sections…" autocomplete="off" aria-controls="searchResults">
+      <button class="icon-btn" id="searchClose" aria-label="Close search"><svg class="ico"><use href="#i-close"/></svg></button>
+    </div>
+    <ul class="search-results" id="searchResults" role="listbox"></ul>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- =========================================================
+     HERO
+     ========================================================= -->
+<section class="hero" id="top" aria-label="Introduction">
+  <div class="hero-media" id="heroMedia">
+    <div class="hero-media-inner" id="heroParallax">
+      <img class="poster" src="assets/video/hero-poster-1600.webp" srcset="assets/video/hero-poster-800.webp 800w, assets/video/hero-poster-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="844">
+      <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/video/hero-poster-1600.webp" aria-hidden="true">
+        <source src="assets/video/hero-section-video.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-fade"></div>
+  </div>
+
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow hero-in"><span class="bar"></span>Industrial Thermal Engineering · Pakistan</p>
+      <h1 class="display" aria-label="Powering performance through efficient cooling">
+        <span class="line" aria-hidden="true"><span class="hero-in">Powering</span></span>
+        <span class="line" aria-hidden="true"><span class="hero-in">Performance</span></span>
+        <span class="line" aria-hidden="true"><span class="hero-in">Through</span></span>
+        <span class="line" aria-hidden="true"><span class="hero-in hl">Efficient Cooling</span></span>
+      </h1>
+      <p class="lead hero-in">Custom-designed radiators, heat exchangers and thermal solutions for power, process and industrial applications.</p>
+      <div class="hero-ctas hero-in">
+        <a class="btn" href="#solutions">Explore Our Solutions <svg class="ico"><use href="#i-arrow-r"/></svg></a>
+        <a class="btn btn-outline" href="#quote" data-quote>Request a Quote</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-strip">
+    <div class="container strip-wrap">
+      <div class="strip" id="heroStrip">
+        <a href="#solutions" data-slide="0" class="hero-in"><svg class="ico"><use href="#i-radiator"/></svg>Industrial<br>Radiators</a>
+        <a href="#solutions" data-slide="2" class="hero-in"><svg class="ico"><use href="#i-hx"/></svg>Heat<br>Exchangers</a>
+        <a href="#heat-recovery" class="hero-in"><svg class="ico"><use href="#i-flame"/></svg>Waste Heat<br>Recovery</a>
+        <a href="#heat-recovery" class="hero-in"><svg class="ico"><use href="#i-leaf"/></svg>Energy<br>Efficiency</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     SERVICES SLIDER
+     ========================================================= -->
+<section class="solutions" id="solutions" aria-labelledby="solTitle">
+  <div class="container">
+    <div class="section-head sol-head" data-reveal>
+      <div>
+        <p class="eyebrow"><span class="bar"></span>What we engineer</p>
+        <h2 class="display h-section" id="solTitle">Our Engineering <span class="hl">Solutions</span></h2>
+      </div>
+      <p class="lead">A comprehensive range of thermal engineering, cooling and heat recovery solutions for diverse industrial applications.</p>
+      <div class="sol-controls">
+        <div class="counter" aria-live="polite"><span id="curNum">01</span><span class="total">/<span id="totNum">09</span></span></div>
+        <button class="arrow-btn" id="prevBtn" aria-label="Previous solution"><svg class="ico"><use href="#i-arrow-l"/></svg></button>
+        <button class="arrow-btn" id="nextBtn" aria-label="Next solution"><svg class="ico"><use href="#i-arrow-r"/></svg></button>
+      </div>
+    </div>
+
+    <div class="slider" id="slider" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Engineering solutions — use left and right arrow keys to navigate">
+      <div class="stage" id="stage"></div>
+      <div class="slider-foot">
+        <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+        <div class="pager" id="pager" role="tablist" aria-label="Choose a solution"></div>
+        <button class="autoplay-btn" id="autoBtn" aria-pressed="false"><svg class="ico"><use href="#i-pause"/></svg><span>Pause</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     INDUSTRIES
+     ========================================================= -->
+<section class="industries" id="industries" aria-labelledby="indTitle">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <div>
+        <p class="eyebrow"><span class="bar"></span>Sectors</p>
+        <h2 class="display h-section" id="indTitle">Industries <span class="hl">We Serve</span></h2>
+      </div>
+      <p class="lead">Reliable thermal engineering solutions for a wide range of industries across Pakistan and beyond.</p>
+    </div>
+    <div class="ind-grid" id="indGrid">
+      <a class="ind-card" href="#solutions" data-slide="0" data-reveal>
+        <div class="ind-img"><img src="assets/img/ind-power.webp" alt="Generator radiators and cooling machinery inside a power plant hall" loading="lazy" width="800" height="821"></div>
+        <div class="ind-label"><svg class="ico"><use href="#i-bolt"/></svg>Power<br>Generation</div>
+        <p>Remote and engine-mounted radiators for diesel and gas generator sets.</p>
+      </a>
+      <a class="ind-card" href="#solutions" data-slide="2" data-reveal>
+        <div class="ind-img"><img src="assets/img/ind-oil-gas.webp" alt="Shell and tube heat exchanger within process piping at an oil and gas facility" loading="lazy" width="720" height="360"></div>
+        <div class="ind-label"><svg class="ico"><use href="#i-derrick"/></svg>Oil &amp;<br>Gas</div>
+        <p>Process heat exchangers, coolers and heat recovery for upstream and downstream plant.</p>
+      </a>
+      <a class="ind-card" href="#solutions" data-slide="1" data-reveal>
+        <div class="ind-img"><img src="assets/img/ind-construction.webp" alt="Mining loader radiator and oil cooler with excavator and dump truck in a quarry" loading="lazy" width="800" height="396"></div>
+        <div class="ind-label"><svg class="ico"><use href="#i-excavator"/></svg>Construction<br>&amp; Mining</div>
+        <p>Heavy-duty radiators for excavators, loaders, dump trucks and drilling rigs.</p>
+      </a>
+      <a class="ind-card" href="#solutions" data-slide="6" data-reveal>
+        <div class="ind-img"><img src="assets/img/ind-manufacturing.webp" alt="Welders fabricating steel beams on a manufacturing shop floor" loading="lazy" width="620" height="444"></div>
+        <div class="ind-label"><svg class="ico"><use href="#i-factory"/></svg>Manufacturing</div>
+        <p>Machine cooling, oil coolers and fabricated equipment for production lines.</p>
+      </a>
+      <a class="ind-card" href="#solutions" data-slide="4" data-reveal>
+        <div class="ind-img"><img src="assets/img/ind-commercial.webp" alt="Rooftop air-cooled condensers and ducting on a commercial building" loading="lazy" width="800" height="552"></div>
+        <div class="ind-label"><svg class="ico"><use href="#i-building"/></svg>Commercial<br>Buildings</div>
+        <p>HVAC systems, AHU coils, ducting, chillers and cooling towers.</p>
+      </a>
+      <a class="ind-card" href="#solutions" data-slide="5" data-reveal>
+        <div class="ind-img"><img src="assets/img/ind-process.webp" alt="Skid-mounted process piping with valves and instrumentation" loading="lazy" width="620" height="444"></div>
+        <div class="ind-label"><svg class="ico"><use href="#i-steam"/></svg>Process<br>&amp; Steam</div>
+        <p>Steam condensing, boiler economizers and process water cooling.</p>
+      </a>
+    </div>
+    <p class="scroll-hint"><svg class="ico" style="width:16px;height:16px"><use href="#i-arrow-r"/></svg>Swipe to see all six industries</p>
+  </div>
+</section>
+
+<!-- =========================================================
+     WASTE HEAT RECOVERY DEMO
+     ========================================================= -->
+<section class="whr" id="heat-recovery" aria-labelledby="whrTitle">
+  <div class="container whr-grid">
+    <div class="whr-left" data-reveal>
+      <p class="eyebrow"><span class="bar"></span>Interactive Demonstration</p>
+      <h2 class="display h-section" id="whrTitle">Waste Heat <span class="hl">Recovery</span></h2>
+      <p class="lead">Convert exhaust heat into usable energy and improve overall plant efficiency. Move the sliders to estimate the heat you could recover.</p>
+
+      <div class="ctrl">
+        <div class="ctrl-head">
+          <label for="tIn"><svg class="ico whr-ico-hot"><use href="#i-flame"/></svg>Exhaust Temperature</label>
+          <output class="val" id="tInVal" for="tIn">380 °C</output>
+        </div>
+        <input type="range" id="tIn" min="150" max="550" step="5" value="380" aria-describedby="tInScale">
+        <div class="range-scale" id="tInScale"><span>150 °C</span><span>550 °C</span></div>
+      </div>
+      <div class="ctrl">
+        <div class="ctrl-head">
+          <label for="mDot"><svg class="ico whr-ico-flow"><use href="#i-fan"/></svg>Gas Mass Flow</label>
+          <output class="val" id="mDotVal" for="mDot">3.0 kg/s</output>
+        </div>
+        <input type="range" id="mDot" min="0.5" max="10" step="0.1" value="3" style="--c:var(--blue)" aria-describedby="mDotScale">
+        <div class="range-scale" id="mDotScale"><span>0.5 kg/s</span><span>10 kg/s</span></div>
+      </div>
+
+      <details class="assume">
+        <summary>Calculation model &amp; assumptions <svg class="ico"><use href="#i-chev"/></svg></summary>
+        <ul>
+          <li>Recoverable heat <code>Q = ṁ × c<sub>p</sub> × (T<sub>in</sub> − T<sub>out</sub>)</code></li>
+          <li>Exhaust gas specific heat <code>c<sub>p</sub> = 1.05 kJ/kg·K</code>, taken as constant.</li>
+          <li>Exhaust cooled to <code>T<sub>out</sub> = 120 °C</code>, a typical lower limit to stay above the acid dew point.</li>
+          <li>Water heated from 30 °C to 90 °C (<code>c<sub>p</sub> = 4.186 kJ/kg·K</code>); counter-flow arrangement; heat losses ignored.</li>
+          <li>Annual energy assumes 8,000 operating hours per year.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="whr-right" data-reveal>
+      <div class="diagram">
+        <svg viewBox="0 0 640 380" role="img" aria-labelledby="dgTitle dgDesc" id="whrSvg">
+          <title id="dgTitle">Counter-flow shell and tube waste heat recovery exchanger</title>
+          <desc id="dgDesc">Hot exhaust gas enters the tube side on the left and leaves cooled on the right. Cold water enters the shell on the right and leaves heated on the left.</desc>
+          <defs>
+            <linearGradient id="gTube" x1="0" x2="1">
+              <stop offset="0" stop-color="#E31E24" id="gTubeStart"/>
+              <stop offset="1" stop-color="#7F9BB8"/>
+            </linearGradient>
+            <linearGradient id="gShell" x1="0" x2="1">
+              <stop offset="0" stop-color="#FDE4E5"/>
+              <stop offset="1" stop-color="#DDEDFA"/>
+            </linearGradient>
+            <pattern id="pGrid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#E6ECF2" stroke-width="1"/></pattern>
+            <marker id="mRed" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#E31E24"/></marker>
+            <marker id="mBlue" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#0878C9"/></marker>
+            <marker id="mGrey" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#7F9BB8"/></marker>
+          </defs>
+          <rect width="640" height="380" fill="url(#pGrid)"/>
+
+          <!-- pipes: base -->
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path id="pGasIn" d="M30 92 H165 V148" stroke="#E31E24" stroke-width="14" opacity=".9"/>
+            <path d="M475 148 V92 H610" stroke="#7F9BB8" stroke-width="14"/>
+            <path d="M610 300 H420 V242" stroke="#0878C9" stroke-width="14"/>
+            <path d="M220 242 V300 H30" stroke="#E31E24" stroke-width="14" opacity=".85"/>
+          </g>
+          <!-- pipes: animated flow -->
+          <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" class="flows">
+            <path class="flow gas" d="M30 92 H165 V148"/>
+            <path class="flow gas" d="M475 148 V92 H610"/>
+            <path class="flow water" d="M610 300 H420 V242"/>
+            <path class="flow water" d="M220 242 V300 H30"/>
+          </g>
+          <!-- direction arrows -->
+          <g stroke-width="2.5" fill="none">
+            <path d="M70 70 H110" stroke="#E31E24" marker-end="url(#mRed)"/>
+            <path d="M530 70 H570" stroke="#7F9BB8" marker-end="url(#mGrey)"/>
+            <path d="M570 322 H530" stroke="#0878C9" marker-end="url(#mBlue)"/>
+            <path d="M110 322 H70" stroke="#E31E24" marker-end="url(#mRed)"/>
+          </g>
+
+          <!-- exchanger -->
+          <g>
+            <path d="M190 150 H150 a42 45 0 0 0 0 90 H190 Z" fill="#fff" stroke="#071B32" stroke-width="2.5"/>
+            <path d="M450 150 H490 a42 45 0 0 1 0 90 H450 Z" fill="#fff" stroke="#071B32" stroke-width="2.5"/>
+            <rect x="190" y="150" width="260" height="90" fill="url(#gShell)" stroke="#071B32" stroke-width="2.5"/>
+            <rect x="184" y="144" width="8" height="102" fill="#071B32"/>
+            <rect x="448" y="144" width="8" height="102" fill="#071B32"/>
+            <!-- baffles -->
+            <g stroke="#071B32" stroke-width="1.5" opacity=".45">
+              <path d="M255 150 V215M320 175 V240M385 150 V215"/>
+            </g>
+            <!-- tubes -->
+            <g stroke="url(#gTube)" stroke-width="5" stroke-linecap="round" id="tubes">
+              <path d="M160 163 H480"/><path d="M160 180 H480"/><path d="M160 196 H480"/><path d="M160 212 H480"/><path d="M160 228 H480"/>
+            </g>
+            <g stroke="#fff" stroke-width="1.6" class="tube-flow-g" fill="none">
+              <path class="tube-flow" d="M160 163 H480"/><path class="tube-flow" d="M160 196 H480"/><path class="tube-flow" d="M160 228 H480"/>
+            </g>
+            <!-- supports -->
+            <path d="M225 240 l-12 26 h44 l-12 -26 M405 240 l-12 26 h44 l-12 -26" fill="#fff" stroke="#071B32" stroke-width="2"/>
+            <rect x="268" y="252" width="104" height="26" fill="#071B32"/>
+            <text x="320" y="270" text-anchor="middle" fill="#fff" class="dg-text" style="font-size:12px" id="dgQ">Q = 819 kW</text>
+          </g>
+
+          <!-- labels -->
+          <g class="dg-text">
+            <rect x="24" y="22" width="190" height="40" fill="#fff" stroke="#E31E24" stroke-width="1.5"/>
+            <text x="119" y="38" text-anchor="middle" fill="#E31E24" style="font-size:11px">Hot exhaust gas in</text>
+            <text x="119" y="54" text-anchor="middle" fill="#E31E24" style="font-size:12px" id="dgTin">(380 °C)</text>
+
+            <rect x="440" y="22" width="176" height="40" fill="#fff" stroke="#7F9BB8" stroke-width="1.5"/>
+            <text x="528" y="38" text-anchor="middle" fill="#4E6C8C" style="font-size:11px">Exhaust out</text>
+            <text x="528" y="54" text-anchor="middle" fill="#4E6C8C" style="font-size:12px" id="dgTout">(120 °C)</text>
+
+            <rect x="440" y="318" width="176" height="40" fill="#fff" stroke="#0878C9" stroke-width="1.5"/>
+            <text x="528" y="334" text-anchor="middle" fill="#0878C9" style="font-size:11px">Cold water in</text>
+            <text x="528" y="350" text-anchor="middle" fill="#0878C9" style="font-size:12px">(30 °C)</text>
+
+            <rect x="24" y="318" width="190" height="40" fill="#fff" stroke="#E31E24" stroke-width="1.5"/>
+            <text x="119" y="334" text-anchor="middle" fill="#E31E24" style="font-size:11px">Hot water out</text>
+            <text x="119" y="350" text-anchor="middle" fill="#E31E24" style="font-size:12px">(90 °C)</text>
+          </g>
+          <text x="320" y="128" text-anchor="middle" class="dg-small">SHELL &amp; TUBE · COUNTER-FLOW</text>
+          <text x="320" y="300" text-anchor="middle" class="dg-small" id="dgWater">Water flow ≈ 11.7 m³/h</text>
+        </svg>
+      </div>
+
+      <div class="results" aria-live="polite">
+        <div class="results-tag"><span>Results</span></div>
+        <div class="result">
+          <svg class="ico"><use href="#i-bolt"/></svg>
+          <div><small>Recoverable heat</small><strong id="rQ">819 kW</strong></div>
+        </div>
+        <div class="result blue">
+          <svg class="ico"><use href="#i-thermo"/></svg>
+          <div><small>Temperature drop</small><strong id="rDT">260 K</strong></div>
+        </div>
+        <div class="result-sub">
+          <div><span>Hot water 30→90 °C</span><b id="rW">11.7 m³/h</b></div>
+          <div><span>Energy per year*</span><b id="rE">6,552 MWh</b></div>
+        </div>
+        <p class="disclaimer">Indicative estimate for discussion only, not a certified engineering performance figure. *8,000 h/yr.</p>
+      </div>
+      <p class="whr-note" id="whrNote" hidden></p>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     THE MAXIM ADVANTAGE
+     ========================================================= -->
+<section class="advantage" id="why-maxim" aria-labelledby="advTitle">
+  <svg class="bp-bg" viewBox="0 0 760 420" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+    <rect x="40" y="90" width="680" height="170"/>
+    <path d="M40 120h680M40 230h680"/>
+    <g><circle cx="125" cy="175" r="62"/><circle cx="125" cy="175" r="8"/><circle cx="285" cy="175" r="62"/><circle cx="285" cy="175" r="8"/><circle cx="445" cy="175" r="62"/><circle cx="445" cy="175" r="8"/><circle cx="605" cy="175" r="62"/><circle cx="605" cy="175" r="8"/></g>
+    <path d="M125 113v124M63 175h124M285 113v124M223 175h124M445 113v124M383 175h124M605 113v124M543 175h124" stroke-dasharray="4 6"/>
+    <path d="M70 260v90M690 260v90M60 350h40M680 350h40M200 260v90M560 260v90M190 350h20M550 350h20"/>
+    <path d="M40 60h680M40 52v16M720 52v16" />
+    <text x="380" y="50" fill="currentColor" stroke="none" font-size="14" text-anchor="middle" font-family="Open Sans">AIR COOLED HEAT EXCHANGER · 4-FAN BAY · ELEVATION</text>
+    <path d="M10 300h40l10 -14 10 14h650" stroke-dasharray="2 8"/>
+    <path d="M40 380h680M40 372v16M720 372v16"/>
+  </svg>
+  <div class="container adv-grid">
+    <div class="adv-title" data-reveal>
+      <p class="eyebrow"><span class="bar"></span>Why Maxim</p>
+      <h2 class="display" id="advTitle">The Maxim<br><span class="hl">Advantage</span></h2>
+      <span class="slash" aria-hidden="true"></span>
+    </div>
+    <div class="adv-col" data-adv>
+      <svg class="ico draw"><use href="#i-gear"/></svg>
+      <span class="rule"></span>
+      <h3>Thermal Design</h3>
+      <p>Application-specific thermal design and engineering.</p>
+    </div>
+    <div class="adv-col" data-adv>
+      <svg class="ico draw"><use href="#i-weld"/></svg>
+      <span class="rule"></span>
+      <h3>In-House Fabrication</h3>
+      <p>Complete manufacturing under one roof for quality and control.</p>
+    </div>
+    <div class="adv-col" data-adv>
+      <svg class="ico draw"><use href="#i-layers"/></svg>
+      <span class="rule"></span>
+      <h3>Turnkey Projects</h3>
+      <p>From design to installation and commissioning.</p>
+    </div>
+    <div class="adv-col" data-adv>
+      <svg class="ico draw"><use href="#i-headset"/></svg>
+      <span class="rule"></span>
+      <h3>Service &amp; Repair</h3>
+      <p>Reliable after-sales support, maintenance and performance optimization.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     PROJECTS
+     ========================================================= -->
+<section class="projects" id="projects" aria-labelledby="projTitle">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <div>
+        <p class="eyebrow"><span class="bar"></span>Track record</p>
+        <h2 class="display h-section" id="projTitle">Selected <span class="hl">Projects</span></h2>
+      </div>
+      <p class="lead">A cross-section of radiators, exchangers and cooling systems designed, manufactured or overhauled by our team.</p>
+    </div>
+    <div class="proj-grid">
+      <figure class="proj-feature" data-reveal style="margin:0">
+        <div class="pf-img"><img src="assets/img/proj-engro-ahu-coil.webp" alt="Copper-tube, aluminium-fin AHU condenser coils" loading="lazy" width="720" height="360"></div>
+        <figcaption>
+          <small>Featured · HVAC coils</small>
+          <strong>AHU Condenser Coil Manufacturing and Installation at Engro</strong>
+        </figcaption>
+      </figure>
+      <ol class="proj-list" data-reveal>
+        <li><span class="n">01</span><div><h3>CAT 3516 Gas Engine Remote Radiator</h3><p>Remote radiator manufactured by Maxim for a gas genset.</p></div><span class="cat">Radiators</span></li>
+        <li><span class="n">02</span><div><h3>Remote Radiator System — JGS420</h3><p>Engine cooling solution for a gas engine installation.</p></div><span class="cat">Radiators</span></li>
+        <li><span class="n">03</span><div><h3>Shell &amp; Tube Heat Exchanger</h3><p>Process water cooling application.</p></div><span class="cat">Heat Exchangers</span></li>
+        <li><span class="n">04</span><div><h3>Steam Condensing Unit</h3><p>Hospital steam condensation.</p></div><span class="cat">Steam</span></li>
+        <li><span class="n">05</span><div><h3>Tube Bundle Replacement</h3><p>Shell &amp; tube heat exchanger overhauling.</p></div><span class="cat">Service &amp; Repair</span></li>
+        <li><span class="n">06</span><div><h3>Industrial Air Heater</h3><p>Hot air generator for PET drying.</p></div><span class="cat">Process Heat</span></li>
+        <li><span class="n">07</span><div><h3>Air Compressor Cooling System</h3><p>Aftercooler with moisture separator.</p></div><span class="cat">Coolers</span></li>
+        <li><span class="n">08</span><div><h3>Industrial Oil Cooler</h3><p>Thermal oil cooling system.</p></div><span class="cat">Coolers</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     CONTACT CTA + QUOTE FORM
+     ========================================================= -->
+<section class="contact" id="contact" aria-labelledby="ctaTitle">
+  <div class="cta-band">
+    <svg class="skyline" viewBox="0 0 520 150" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+      <path d="M0 149h520"/>
+      <path d="M20 149V90h40v59M30 90V70h20v20M40 70V40"/>
+      <path d="M80 149V100c0-14 12-26 26-26s26 12 26 26v49M84 120h44"/>
+      <path d="M150 149V60l10-8 10 8v89M150 80h20M150 100h20M150 120h20M160 52V30"/>
+      <path d="M190 149V110h70v39M195 110V96h60v14M205 96V84h40v12M200 125h60M225 84V64"/>
+      <path d="M280 149V40h16v109M276 40h24M282 60h12M282 80h12M282 100h12M288 40V18"/>
+      <path d="M318 149l14-76h22l14 76M330 100h26M336 73V58"/>
+      <path d="M390 149V95h50v54M395 95l10-14h30l10 14M400 110h40M400 125h40"/>
+      <path d="M460 149V70h14v79M490 149V82h14v67M456 70h22M486 82h22M467 70V50M497 82V60"/>
+    </svg>
+    <div class="container cta-row" data-reveal>
+      <h2 class="display" id="ctaTitle">Tell us about<br>your <span class="hl">thermal load</span></h2>
+      <p>Share your industrial requirements and our engineering team will help you explore the right thermal solution.</p>
+      <a class="btn" href="#quote" data-quote>Request a Quote <svg class="ico"><use href="#i-arrow-r"/></svg></a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="contact-grid" id="quote" data-reveal>
+      <div class="contact-info">
+        <h3>Talk to an engineer</h3>
+        <div class="ci-item"><svg class="ico"><use href="#i-phone"/></svg><div><b>Telephone / WhatsApp</b><a href="tel:+923312448064">+92 331 2448064</a></div></div>
+        <div class="ci-item"><svg class="ico"><use href="#i-pin"/></svg><div><b>Head Office</b>Plot #257, Sector 5, Korangi Industrial Area, Karachi, Pakistan</div></div>
+        <div class="ci-item"><svg class="ico"><use href="#i-pin"/></svg><div><b>Workshop (Karachi)</b>L-68, Sector 48 “C”, near Coast Guard, Korangi, Karachi</div></div>
+        <div class="ci-item"><svg class="ico"><use href="#i-pin"/></svg><div><b>Factory &amp; Workshops</b>Sheikhupura Road, Faisalabad · Shera Kot, Lahore</div></div>
+      </div>
+      <form class="form" id="quoteForm" novalidate>
+        <div class="field"><label for="fName">Full name <i>*</i></label><input id="fName" name="name" autocomplete="name" required><span class="err"></span></div>
+        <div class="field"><label for="fCompany">Company</label><input id="fCompany" name="company" autocomplete="organization"></div>
+        <div class="field"><label for="fPhone">Phone <i>*</i></label><input id="fPhone" name="phone" type="tel" autocomplete="tel" required><span class="err"></span></div>
+        <div class="field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email"><span class="err"></span></div>
+        <div class="field full"><label for="fService">Solution of interest <i>*</i></label><select id="fService" name="service" required><option value="">Select a solution…</option></select><span class="err"></span></div>
+        <div class="field full"><label for="fMsg">Your requirement <i>*</i></label><textarea id="fMsg" name="message" required placeholder="Application, heat load or duty, fluids, operating temperatures, site location…"></textarea><span class="err"></span></div>
+        <div class="form-status" id="formStatus" role="status"></div>
+        <div class="form-foot">
+          <p>Submitting opens WhatsApp with your enquiry pre-filled, addressed to our engineering team. Nothing is stored on this website.</p>
+          <button class="btn" type="submit">Send Enquiry <svg class="ico"><use href="#i-arrow-r"/></svg></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+<footer class="footer">
+  <div class="container foot-grid">
+    <div class="foot-brand">
+      <img src="assets/img/logo-light.webp" alt="Maxim Thermal Engineering" width="900" height="208" loading="lazy">
+      <p>Industrial radiators, heat exchangers and custom thermal solutions for power, process and manufacturing industries.</p>
+      <svg viewBox="0 0 200 60" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="40" y="18" width="120" height="26"/><path d="M40 18c-14 0-22 6-22 13s8 13 22 13M160 18c14 0 22 6 22 13s-8 13-22 13M36 14v34M164 14v34M60 18V8h12v10M128 44v10h12V44M50 26h100M50 31h100M50 36h100"/></svg>
+    </div>
+    <div class="foot-col">
+      <h4>Solutions</h4>
+      <ul>
+        <li><a href="#solutions" data-slide="0">Industrial Radiators</a></li>
+        <li><a href="#solutions" data-slide="1">Heavy Machinery Radiators</a></li>
+        <li><a href="#solutions" data-slide="2">Heat Exchangers</a></li>
+        <li><a href="#solutions" data-slide="3">Waste Heat Recovery</a></li>
+        <li><a href="#solutions" data-slide="4">HVAC Solutions</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>More Solutions</h4>
+      <ul>
+        <li><a href="#solutions" data-slide="5">Boiler Engineering</a></li>
+        <li><a href="#solutions" data-slide="6">Industrial Fabrication</a></li>
+        <li><a href="#solutions" data-slide="7">Air &amp; Oil Coolers</a></li>
+        <li><a href="#solutions" data-slide="8">Custom Thermal Solutions</a></li>
+      </ul>
+    </div>
+    <div class="foot-col foot-contact">
+      <h4>Contact</h4>
+      <ul>
+        <li><svg class="ico"><use href="#i-phone"/></svg><a href="tel:+923312448064">+92 331 2448064</a></li>
+        <li><svg class="ico"><use href="#i-chat"/></svg><a href="#quote" data-quote>Send an enquiry</a></li>
+        <li><svg class="ico"><use href="#i-pin"/></svg><span>Plot #257, Sector 5, Korangi Industrial Area, Karachi, Pakistan</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container foot-bottom">
+    <span>© <span id="year">2026</span> Maxim Thermal Engineering. All Rights Reserved.</span>
+    <nav aria-label="Legal"><button data-modal="privacyModal">Privacy Policy</button><span aria-hidden="true">|</span><button data-modal="termsModal">Terms of Use</button></nav>
+  </div>
+</footer>
+
+<dialog class="modal" id="privacyModal" aria-labelledby="pmT">
+  <div class="modal-in">
+    <button class="icon-btn modal-close" data-close aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button>
+    <h3 id="pmT">Privacy Policy</h3>
+    <p>This website does not set tracking or advertising cookies and does not store the information you type into the enquiry form. When you submit the form, your browser opens WhatsApp with your message pre-filled; it is only sent if you choose to send it from WhatsApp.</p>
+    <p>Information you send us is used solely to respond to your enquiry. To ask about or remove information you have shared, contact us on +92 331 2448064.</p>
+  </div>
+</dialog>
+<dialog class="modal" id="termsModal" aria-labelledby="tmT">
+  <div class="modal-in">
+    <button class="icon-btn modal-close" data-close aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button>
+    <h3 id="tmT">Terms of Use</h3>
+    <p>Content on this website is provided for general information about Maxim Thermal Engineering’s products and services. Figures produced by the waste heat recovery demonstration are indicative estimates based on simplified assumptions and are not a design, quotation or performance guarantee.</p>
+    <p>Equipment selection, sizing and performance are confirmed only in a formal technical proposal.</p>
+  </div>
+</dialog>
+
+<!-- =========================================================
+     LIBRARIES (graceful if unavailable)
+     ========================================================= -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+<script defer>
+/* =========================================================
+   APP
+   ========================================================= */
+(function(){
+'use strict';
+const $=(s,c=document)=>c.querySelector(s);
+const $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const root=document.documentElement;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const icon=(id,cls='ico')=>`<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
+
+/* ---------- Service data ---------- */
+const SERVICES=[
+ {t:['Industrial','Radiators'],accent:'#E31E24',img:'svc-industrial-radiators',type:'photo',
+  alt:'Large remote radiator for a CAT 3516 gas engine in the Maxim workshop',
+  desc:'Industrial radiator design, manufacturing, repair and cooling solutions for demanding applications.',
+  f:[['i-radiator','Industrial Radiator Manufacturing'],['i-cube','Radiator Core Manufacturing'],['i-compass','Custom Radiator Design'],['i-fan','Industrial Cooling Systems']],
+  tags:[['Built by Maxim','CAT 3516 gas engine remote radiator'],['Scope','Design · Manufacture · Repair · Refurbish']],
+  b:[['i-compass','Cooling circuit design'],['i-weld','In-house manufacture'],['i-wrench','Repair & refurbishment'],['i-pin','Installation across Pakistan']],
+  link:'https://www.maximthermalengg.com/industrial-radiators/'},
+ {t:['Heavy Machinery','Radiators'],accent:'#0878C9',img:'svc-heavy-machinery',type:'photo',
+  alt:'Heavy-duty radiator on a wheel loader at a mining site',
+  desc:'Heavy-duty radiators and coolers that keep earthmoving, construction and mining equipment at optimal temperature in dust, heat and continuous duty.',
+  f:[['i-excavator','Earthmoving Equipment Radiators'],['i-generator','Generator Radiators'],['i-truck','Construction Machinery Cooling'],['i-wrench','Heavy-Duty Radiator Repair']],
+  tags:[['Equipment','Excavators · Loaders · Dump trucks · Cranes · Drilling rigs'],['Focus','Longer equipment lifespan']],
+  b:[['i-shield','Built for harsh sites'],['i-cube','Replacement cores'],['i-wrench','Repair & recore'],['i-pin','Nationwide support']],
+  link:'https://www.maximthermalengg.com/heavy-machinery/'},
+ {t:['Heat','Exchangers'],accent:'#E31E24',img:'svc-heat-exchangers',type:'cutout',
+  alt:'Stainless shell and tube heat exchanger beside a finned-tube coil exchanger',
+  desc:'Design & fabrication of high-performance heat exchangers for industrial cooling, heat recovery and process applications.',
+  f:[['i-hx','Shell & Tube Heat Exchangers'],['i-plate','Plate Heat Exchangers'],['i-coil','Finned-Tube Coils'],['i-gear','Thermal Design & Sizing']],
+  tags:[['Types','Shell & tube · Plate · Finned-tube'],['Duty','Cooling · Heating · Heat recovery']],
+  b:[['i-gauge','Sized to your duty'],['i-weld','Fabricated in-house'],['i-wrench','Tube bundle overhaul'],['i-layers','Install & commission']],
+  link:'https://www.maximthermalengg.com/heat-exchanger/'},
+ {t:['Waste Heat','Recovery'],accent:'#F07C1A',img:'svc-waste-heat',type:'photo',
+  alt:'Stainless shell and tube heat exchangers with steam piping in a process plant',
+  desc:'Recover energy from engine exhaust and flue gas to pre-heat water, raise steam and cut fuel consumption.',
+  f:[['i-flame','Exhaust Heat Recovery'],['i-steam','Flue Gas Heat Recovery'],['i-economizer','Boiler Economizers'],['i-boiler','Waste Heat Boilers']],
+  tags:[['Sources','Gensets · Boilers · Furnaces · Process exhaust'],['Try it','Use the live calculator below']],
+  b:[['i-leaf','Lower fuel use'],['i-thermo','Exhaust-matched design'],['i-economizer','Retrofit friendly'],['i-layers','Turnkey delivery']],
+  link:'#heat-recovery',linkText:'Try the Calculator'},
+ {t:['HVAC','Solutions'],accent:'#0878C9',img:'svc-hvac',type:'photo',
+  alt:'Rooftop air handling units, ducting and condensers at sunset',
+  desc:'Industrial HVAC design, supply and installation — from air handling and ducting to chillers and cooling towers.',
+  f:[['i-snow','Industrial HVAC Systems'],['i-fan','Ventilation Systems'],['i-duct','Fresh Air & Exhaust Systems'],['i-tower','Chiller & Cooling Tower Installation'],['i-pipe','Air Ducting'],['i-wrench','HVAC Maintenance']],
+  tags:[['Systems','AHU · Ducting · Chillers · Cooling towers'],['Coils','AHU, condenser & evaporator coils']],
+  b:[['i-compass','Load-based design'],['i-coil','Coil manufacturing'],['i-layers','Installation'],['i-headset','Maintenance & retrofit']],
+  link:'https://www.maximthermalengg.com/hvac/'},
+ {t:['Boiler','Engineering'],accent:'#6B4FBB',img:'svc-boiler',type:'photo',
+  alt:'Large flanged pressure vessels and exchangers in a fabrication hall',
+  desc:'Boiler solutions and heat-recovery add-ons that improve steam generation efficiency and integrate cleanly with existing plant.',
+  f:[['i-boiler','Industrial Boiler Solutions'],['i-economizer','Boiler Economizers'],['i-steam','Steam Generation'],['i-layers','Thermal System Integration']],
+  tags:[['Scope','Boilers · Economizers · Steam systems'],['Integration','Fits existing plant & controls']],
+  b:[['i-gauge','Efficiency focused'],['i-weld','Pressure-part fabrication'],['i-layers','System integration'],['i-headset','After-sales support']],
+  link:'#quote',linkText:'Discuss Your Project'},
+ {t:['Industrial','Fabrication'],accent:'#0F9D8F',img:'svc-fabrication',type:'cutout',
+  alt:'Fabricated steel access platform with staircase and stainless process piping',
+  desc:'Steel, structural and equipment fabrication from our own workshops, built to drawing and delivered ready for installation.',
+  f:[['i-weld','Industrial Steel Fabrication'],['i-cube','Custom Equipment Fabrication'],['i-beam','Structural Fabrication'],['i-pipe','Industrial Piping']],
+  tags:[['Workshops','Karachi · Lahore · Faisalabad'],['Output','Skids · Platforms · Frames · Piping']],
+  b:[['i-compass','Built to drawing'],['i-weld','Certified welding practice'],['i-beam','Structural & skids'],['i-truck','Delivered to site']],
+  link:'https://www.maximthermalengg.com/industrial-fabrication/'},
+ {t:['Air & Oil','Coolers'],accent:'#12A9C9',img:'svc-air-oil-coolers',type:'photo',
+  alt:'Air-cooled oil coolers with fan and bar-and-plate cores',
+  desc:'Air-cooled oil coolers, aftercoolers and cooling coils for compressors, hydraulics and power units.',
+  f:[['i-drop','Air Cooled Oil Coolers'],['i-hydraulic','Hydraulic Oil Cooling'],['i-coil','Industrial Cooling Coils'],['i-cube','Custom Cooling Assemblies']],
+  tags:[['Applications','Compressors · Hydraulics · Gearboxes'],['Formats','Bar & plate · Tube & fin · Fan-cooled']],
+  b:[['i-thermo','Stable oil temperature'],['i-cube','Drop-in replacements'],['i-fan','Fan-cooled packages'],['i-wrench','Repair & cleaning']],
+  link:'https://www.maximthermalengg.com/oil-coolers-air-coolers/'},
+ {t:['Custom Thermal','Solutions'],accent:'#C2187A',img:'svc-custom-thermal',type:'photo',
+  alt:'Range of custom radiators, fan coolers and heat exchangers in a factory',
+  desc:'When an off-the-shelf unit won’t fit, we engineer one that does — from the first heat-load calculation to commissioning.',
+  f:[['i-compass','Thermal System Design'],['i-gear','Custom Engineering'],['i-cube','Equipment Development'],['i-layers','Turnkey Thermal Solutions']],
+  tags:[['Approach','Heat-load first, equipment second'],['Delivery','Design → Build → Commission']],
+  b:[['i-gauge','Heat-load analysis'],['i-compass','Bespoke design'],['i-weld','Prototype & build'],['i-layers','Turnkey commissioning']],
+  link:'#quote',linkText:'Discuss Your Project'}
+];
+const N=SERVICES.length;
+const pad=n=>String(n).padStart(2,'0');
+const svcName=s=>s.t.join(' ');
+
+/* ---------- Blueprint artwork behind products ---------- */
+const BP=`<svg class="bp" viewBox="0 0 700 460" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+<g opacity=".9"><rect x="70" y="40" width="250" height="70"/><path d="M70 40c-22 0-34 16-34 35s12 35 34 35M320 40c22 0 34 16 34 35s-12 35-34 35M110 40V20h26v20M270 110v20h26v-20M90 62h210M90 75h210M90 88h210"/></g>
+<g opacity=".8"><rect x="430" y="30" width="200" height="120"/><path d="M450 30v120M470 30v120M490 30v120M510 30v120M530 30v120M550 30v120M570 30v120M590 30v120M610 30v120M420 50h10M420 130h10"/></g>
+<path d="M36 170h290M36 164v12M326 164v12M430 170h200M430 164v12M630 164v12" opacity=".6"/>
+<path d="M600 300a60 60 0 1 0 .1 0M600 330v60M570 360h60" opacity=".45" stroke-dasharray="3 5"/>
+</svg>`;
+
+/* ---------- Build slides, pager, menus ---------- */
+const stage=$('#stage'),pager=$('#pager');
+SERVICES.forEach((s,i)=>{
+  const el=document.createElement('article');
+  el.className='slide';
+  el.style.setProperty('--accent',s.accent);
+  el.setAttribute('role','group');
+  el.setAttribute('aria-roledescription','slide');
+  el.setAttribute('aria-label',`${i+1} of ${N}: ${svcName(s)}`);
+  el.id='slide-'+i;
+  const ext=s.link.startsWith('#');
+  el.innerHTML=`<div class="slide-body">
+    <div class="slide-copy">
+      <div class="slide-num anim"><b>${pad(i+1)}</b>/ ${pad(N)}</div>
+      <h3 class="display anim">${s.t[0]}<span class="acc">${s.t[1]}</span></h3>
+      <p class="slide-desc anim">${s.desc}</p>
+      <ul class="features anim ${s.f.length>4?'six':''}">${s.f.map(f=>`<li><span class="f-ico">${icon(f[0])}</span>${f[1]}</li>`).join('')}</ul>
+      <div class="slide-ctas anim">
+        <a class="btn" href="${s.link}" ${s.link==='#quote'?`data-quote="${i}"`:''}>${s.linkText||'Learn More'} ${icon('i-arrow-r')}</a>
+        <a class="link-arrow" href="#pager" data-allsol>All Solutions</a>
+      </div>
+    </div>
+    <div class="slide-visual ${s.type}">
+      ${BP}
+      <img src="assets/img/${s.img}.webp" alt="${s.alt}" ${i>1?'loading="lazy"':''} draggable="false" decoding="async">
+      <div class="tech-tag t1"><small>${s.tags[0][0]}</small>${s.tags[0][1]}</div>
+      <div class="tech-tag t2"><small>${s.tags[1][0]}</small>${s.tags[1][1]}</div>
+    </div>
+  </div>
+  <div class="benefits">${s.b.map(b=>`<div>${icon(b[0])}<span>${b[1]}</span></div>`).join('')}</div>`;
+  stage.appendChild(el);
+
+  const pb=document.createElement('button');
+  pb.type='button';pb.setAttribute('role','tab');pb.setAttribute('aria-controls',el.id);
+  pb.setAttribute('aria-label',svcName(s));
+  pb.innerHTML=`<b>${pad(i+1)}</b><span class="p-name">${svcName(s)}</span>`;
+  pb.addEventListener('click',()=>{go(i);userPause();});
+  pager.appendChild(pb);
+});
+// six features use tighter grid
+$$('.features.six').forEach(u=>u.style.gap='12px 20px');
+$('#totNum').textContent=pad(N);
+
+const solMenu=$('#solMenu'),drawerSol=$('#drawerSolList'),fService=$('#fService');
+SERVICES.forEach((s,i)=>{
+  solMenu.insertAdjacentHTML('beforeend',`<a class="drop-item" role="menuitem" href="#solutions" data-slide="${i}"><span class="num">${pad(i+1)}</span>${svcName(s)}</a>`);
+  drawerSol.insertAdjacentHTML('beforeend',`<a href="#solutions" data-slide="${i}">${pad(i+1)} — ${svcName(s)}</a>`);
+  fService.insertAdjacentHTML('beforeend',`<option>${svcName(s)}</option>`);
+});
+fService.insertAdjacentHTML('beforeend','<option>Other / Not sure yet</option>');
+
+/* ---------- Slider engine ---------- */
+const slides=$$('.slide',stage),pagerBtns=$$('button',pager);
+const solSection=$('#solutions'),slider=$('#slider'),bar=$('#progressBar');
+const DURATION=7000;
+let cur=-1,elapsed=0,last=0,hovering=false,focusIn=false,visible=false,userPausedUntil=0,manualStop=reduced;
+
+function go(i,dir){
+  i=(i+N)%N;
+  if(i===cur)return;
+  if(dir===undefined)dir=(cur<0||i>cur)?1:-1;
+  const prev=slides[cur],next=slides[i];
+  if(prev){
+    prev.classList.remove('is-active');
+    prev.style.transform=`translateX(${-dir*60}px)`;
+    prev.setAttribute('aria-hidden','true');prev.inert=true;
+  }
+  next.style.transition='none';
+  next.style.transform=`translateX(${dir*60}px)`;
+  void next.offsetWidth;
+  next.style.transition='';
+  next.style.transform='';
+  next.classList.add('is-active');
+  next.removeAttribute('aria-hidden');next.inert=false;
+  cur=i;elapsed=0;
+  pagerBtns.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});
+  $('#curNum').textContent=pad(i+1);
+  solSection.style.setProperty('--accent',SERVICES[i].accent);
+  bar.style.transform='scaleX(0)';
+}
+function next(){go(cur+1,1)} function prev(){go(cur-1,-1)}
+function userPause(ms=15000){userPausedUntil=performance.now()+ms;elapsed=0}
+
+function tick(t){
+  const dt=last?t-last:0;last=t;
+  const paused=manualStop||hovering||focusIn||!visible||document.hidden||t<userPausedUntil;
+  if(!paused){
+    elapsed+=dt;
+    if(elapsed>=DURATION){next();}
+  }
+  bar.style.transform=`scaleX(${Math.min(elapsed/DURATION,1)})`;
+  requestAnimationFrame(tick);
+}
+go(0,1);
+requestAnimationFrame(tick);
+
+$('#nextBtn').addEventListener('click',()=>{next();userPause();});
+$('#prevBtn').addEventListener('click',()=>{prev();userPause();});
+slider.addEventListener('mouseenter',()=>hovering=true);
+slider.addEventListener('mouseleave',()=>hovering=false);
+slider.addEventListener('focusin',()=>focusIn=true);
+slider.addEventListener('focusout',e=>{if(!slider.contains(e.relatedTarget))focusIn=false;});
+slider.addEventListener('keydown',e=>{
+  if(e.target.matches('input,textarea,select'))return;
+  if(e.key==='ArrowRight'){e.preventDefault();next();userPause();}
+  else if(e.key==='ArrowLeft'){e.preventDefault();prev();userPause();}
+  else if(e.key==='Home'){e.preventDefault();go(0);userPause();}
+  else if(e.key==='End'){e.preventDefault();go(N-1);userPause();}
+});
+new IntersectionObserver(es=>es.forEach(e=>visible=e.isIntersecting),{threshold:.35}).observe(slider);
+
+const autoBtn=$('#autoBtn');
+function syncAuto(){
+  autoBtn.setAttribute('aria-pressed',manualStop);
+  autoBtn.innerHTML=manualStop?`${icon('i-play')}<span>Play</span>`:`${icon('i-pause')}<span>Pause</span>`;
+  autoBtn.setAttribute('aria-label',manualStop?'Start automatic slide rotation':'Pause automatic slide rotation');
+}
+autoBtn.addEventListener('click',()=>{manualStop=!manualStop;elapsed=0;userPausedUntil=0;syncAuto();});
+syncAuto();
+
+// Drag / swipe
+(function(){
+  let x0=0,y0=0,dx=0,active=false,horiz=null,pid=null,moved=false;
+  stage.addEventListener('pointerdown',e=>{
+    if(e.button!==0)return;
+    active=true;horiz=null;dx=0;moved=false;x0=e.clientX;y0=e.clientY;pid=e.pointerId;
+  });
+  stage.addEventListener('pointermove',e=>{
+    if(!active||e.pointerId!==pid)return;
+    const mx=e.clientX-x0,my=e.clientY-y0;
+    if(horiz===null&&(Math.abs(mx)>8||Math.abs(my)>8)){
+      horiz=Math.abs(mx)>Math.abs(my);
+      if(horiz){stage.setPointerCapture(pid);stage.classList.add('dragging');}
+      else{active=false;return;}
+    }
+    if(horiz){
+      dx=mx;moved=true;
+      const s=slides[cur];s.style.transition='none';
+      s.style.transform=`translateX(${dx*.45}px)`;s.style.opacity=String(1-Math.min(Math.abs(dx)/900,.35));
+    }
+  });
+  const end=()=>{
+    if(!active)return;active=false;stage.classList.remove('dragging');
+    const s=slides[cur];s.style.transition='';s.style.opacity='';
+    if(horiz&&Math.abs(dx)>60){dx<0?next():prev();userPause();}
+    else s.style.transform='';
+  };
+  stage.addEventListener('pointerup',end);
+  stage.addEventListener('pointercancel',end);
+  stage.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+})();
+
+/* ---------- Global link handlers: slide jumps, quote, all-solutions ---------- */
+function scrollToEl(el){el.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a,button');if(!a)return;
+  if(a.hasAttribute('data-slide')){
+    e.preventDefault();
+    const idx=+a.dataset.slide;
+    closeAll();
+    go(idx);userPause(20000);
+    scrollToEl(solSection);
+    history.replaceState(null,'','#solutions');
+    return;
+  }
+  if(a.hasAttribute('data-quote')){
+    e.preventDefault();closeAll();
+    const v=a.dataset.quote;
+    if(v!==''&&v!==undefined&&SERVICES[+v])fService.value=svcName(SERVICES[+v]);
+    const q=$('#quote');scrollToEl(q);
+    history.replaceState(null,'','#contact');
+    setTimeout(()=>$('#fName').focus({preventScroll:true}),reduced?0:700);
+    return;
+  }
+  if(a.hasAttribute('data-allsol')){
+    e.preventDefault();
+    pager.scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});
+    pagerBtns[cur].focus({preventScroll:true});
+    return;
+  }
+  if(a.matches('a[href^="#"]')&&a.getAttribute('href').length>1){
+    const t=document.getElementById(a.getAttribute('href').slice(1));
+    if(t){e.preventDefault();closeAll();scrollToEl(t);history.replaceState(null,'',a.getAttribute('href'));}
+  }
+});
+
+/* ---------- Header: scroll state + active section ---------- */
+const header=$('#header');
+const onScroll=()=>header.classList.toggle('scrolled',scrollY>12);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const navLinks=$$('[data-nav]');
+const sectionIds=['solutions','industries','heat-recovery','why-maxim','projects','contact'];
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      navLinks.forEach(l=>l.classList.toggle('active',l.dataset.nav===en.target.id));
+    }
+  });
+},{rootMargin:'-45% 0px -50% 0px'});
+sectionIds.forEach(id=>io.observe(document.getElementById(id)));
+new IntersectionObserver(([en])=>{if(en.isIntersecting)navLinks.forEach(l=>l.classList.remove('active'))},{rootMargin:'-45% 0px -50% 0px'}).observe($('#top'));
+
+/* ---------- Solutions dropdown ---------- */
+const drop=$('#solDrop'),dropToggle=$('#solToggle');
+let dropTimer;
+const setDrop=o=>{drop.classList.toggle('open',o);dropToggle.setAttribute('aria-expanded',o)};
+if(matchMedia('(hover:hover)').matches){
+  drop.addEventListener('mouseenter',()=>{clearTimeout(dropTimer);setDrop(true)});
+  drop.addEventListener('mouseleave',()=>{dropTimer=setTimeout(()=>setDrop(false),160)});
+}
+dropToggle.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'||e.key===' '){e.preventDefault();setDrop(true);$('.drop-item',solMenu).focus();}
+});
+drop.addEventListener('focusout',e=>{if(!drop.contains(e.relatedTarget))setDrop(false)});
+solMenu.addEventListener('keydown',e=>{
+  const items=$$('.drop-item',solMenu),k=items.indexOf(document.activeElement);
+  if(e.key==='ArrowDown'){e.preventDefault();items[(k+1)%items.length].focus()}
+  if(e.key==='ArrowUp'){e.preventDefault();items[(k-1+items.length)%items.length].focus()}
+});
+
+/* ---------- Mobile drawer ---------- */
+const drawer=$('#drawer'),menuBtn=$('#menuBtn');
+function setDrawer(o){
+  document.body.classList.toggle('drawer-open',o);
+  drawer.inert=!o;drawer.setAttribute('aria-hidden',!o);
+  menuBtn.setAttribute('aria-expanded',o);
+  document.body.style.overflow=o?'hidden':'';
+  if(o)setTimeout(()=>$('#drawerClose').focus(),50);else if(document.activeElement&&drawer.contains(document.activeElement))menuBtn.focus();
+}
+menuBtn.addEventListener('click',()=>setDrawer(true));
+$('#drawerClose').addEventListener('click',()=>setDrawer(false));
+$('#drawerScrim').addEventListener('click',()=>setDrawer(false));
+$('.drawer-acc').addEventListener('click',e=>{
+  const b=e.currentTarget,o=b.getAttribute('aria-expanded')!=='true';
+  b.setAttribute('aria-expanded',o);$('#drawerSol').classList.toggle('open',o);
+});
+
+/* ---------- Search ---------- */
+const search=$('#search'),sInput=$('#searchInput'),sRes=$('#searchResults');
+const INDEX=[
+  ...SERVICES.map((s,i)=>({label:svcName(s),cat:'Solution',slide:i,kw:(s.desc+' '+s.f.map(f=>f[1]).join(' ')).toLowerCase()})),
+  {label:'Industries We Serve',cat:'Section',href:'#industries',kw:'power generation oil gas construction mining manufacturing commercial buildings process steam'},
+  {label:'Waste Heat Recovery Calculator',cat:'Tool',href:'#heat-recovery',kw:'calculator exhaust temperature flow kw energy efficiency'},
+  {label:'The Maxim Advantage',cat:'Section',href:'#why-maxim',kw:'why maxim thermal design fabrication turnkey service repair'},
+  {label:'Selected Projects',cat:'Section',href:'#projects',kw:'projects engro cat 3516 jgs420 steam condensing tube bundle air heater compressor'},
+  {label:'Request a Quote',cat:'Contact',quote:true,kw:'contact quote phone whatsapp address karachi lahore faisalabad enquiry'}
+];
+let sSel=0,sItems=[];
+function renderSearch(){
+  const q=sInput.value.trim().toLowerCase();
+  sItems=q?INDEX.filter(x=>(x.label.toLowerCase()+' '+x.kw).includes(q)):INDEX;
+  sSel=0;
+  sRes.innerHTML=sItems.length?sItems.map((x,k)=>`<li role="option"><a href="${x.href||'#solutions'}" ${x.slide!==undefined?`data-slide="${x.slide}"`:''} ${x.quote?'data-quote':''} class="${k===0?'sel':''}">${x.label}<span>${x.cat}</span></a></li>`).join(''):'<li class="search-empty">No matches — try “radiator”, “HVAC” or “steam”.</li>';
+}
+function setSearch(o){
+  search.classList.toggle('open',o);search.setAttribute('aria-hidden',!o);
+  if(o){sInput.value='';renderSearch();setTimeout(()=>sInput.focus(),60);}
+}
+$('#searchBtn').addEventListener('click',()=>setSearch(true));
+$('#searchClose').addEventListener('click',()=>setSearch(false));
+search.addEventListener('click',e=>{if(e.target===search)setSearch(false)});
+sInput.addEventListener('input',renderSearch);
+sInput.addEventListener('keydown',e=>{
+  const links=$$('a',sRes);
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    e.preventDefault();if(!links.length)return;
+    sSel=(sSel+(e.key==='ArrowDown'?1:-1)+links.length)%links.length;
+    links.forEach((l,k)=>l.classList.toggle('sel',k===sSel));
+  }
+  if(e.key==='Enter'&&links[sSel]){e.preventDefault();links[sSel].click();}
+});
+
+function closeAll(){setDrawer(false);setSearch(false);setDrop(false);}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeAll();}
+  if(e.key==='/'&&!e.target.matches('input,textarea,select')){e.preventDefault();setSearch(true);}
+});
+
+/* ---------- Hero video + hotspot ---------- */
+const video=$('#heroVideo');
+video.muted=true;
+const tryPlay=()=>video.play().catch(()=>{});
+tryPlay();
+video.addEventListener('canplay',tryPlay,{once:true});
+// some browsers block autoplay until first interaction
+['pointerdown','touchstart','scroll','keydown'].forEach(ev=>addEventListener(ev,()=>{if(video.paused)tryPlay()},{once:true,passive:true}));
+video.addEventListener('error',()=>{video.style.display='none'},true);
+
+/* ---------- Waste heat recovery model ---------- */
+const CP_GAS=1.05,T_OUT=120,CP_W=4.186,TW_IN=30,TW_OUT=90,HOURS=8000;
+const tIn=$('#tIn'),mDot=$('#mDot');
+const fmt=(n,d=0)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+let shown={q:819,dt:260};
+function setFill(r){r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%')}
+function calc(){
+  const T=+tIn.value,m=+mDot.value;
+  const dT=Math.max(0,T-T_OUT);
+  const Q=m*CP_GAS*dT;                      // kW (kJ/s)
+  const mw=Q/(CP_W*(TW_OUT-TW_IN));         // kg/s water
+  const m3h=mw*3.6;                          // ≈ m³/h (ρ≈1000 kg/m³)
+  const E=Q*HOURS/1000;                      // MWh/yr
+  $('#tInVal').textContent=`${T} °C`;
+  $('#mDotVal').textContent=`${m.toFixed(1)} kg/s`;
+  $('#dgTin').textContent=`(${T} °C)`;
+  $('#dgTout').textContent=`(${Math.min(T,T_OUT)} °C)`;
+  $('#dgWater').textContent=`Water flow ≈ ${fmt(m3h,1)} m³/h`;
+  $('#rW').textContent=`${fmt(m3h,1)} m³/h`;
+  $('#rE').textContent=`${fmt(E)} MWh`;
+  const note=$('#whrNote');
+  if(dT<=0){note.hidden=false;note.textContent='Exhaust is at or below the 120 °C minimum outlet temperature — no heat is recoverable under this model.';}
+  else note.hidden=true;
+  [tIn,mDot].forEach(setFill);
+  // diagram: hot gas intensity & flow speed
+  const heat=(T-150)/400;
+  $('#gTubeStart').setAttribute('stop-color',`hsl(358 ${55+heat*30}% ${62-heat*15}%)`);
+  $('#pGasIn').setAttribute('opacity',(.55+heat*.45).toFixed(2));
+  const dur=Math.max(.35,2.2-m*.18);
+  $$('.flow.gas,.tube-flow').forEach(p=>p.style.setProperty('--dur',dur+'s'));
+  $$('.flow.water').forEach(p=>p.style.setProperty('--dur',Math.max(.45,2.4-mw*.25)+'s'));
+  // animate numbers
+  const target={q:Q,dt:dT};
+  const write=()=>{$('#rQ').textContent=`${fmt(shown.q)} kW`;$('#rDT').textContent=`${fmt(shown.dt)} K`;$('#dgQ').textContent=`Q = ${fmt(shown.q)} kW`;};
+  if(window.gsap&&!reduced){gsap.to(shown,{q:target.q,dt:target.dt,duration:.45,ease:'power2.out',overwrite:true,onUpdate:write});}
+  else{shown=target;write();}
+}
+[tIn,mDot].forEach(r=>r.addEventListener('input',calc));
+
+/* ---------- Quote form ---------- */
+const form=$('#quoteForm');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  let ok=true;
+  $$('.field',form).forEach(f=>{
+    const inp=$('input,select,textarea',f),err=$('.err',f);
+    if(!inp||!err)return;
+    let msg='';
+    if(inp.required&&!inp.value.trim())msg='This field is required.';
+    else if(inp.type==='email'&&inp.value&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value))msg='Please enter a valid email address.';
+    else if(inp.type==='tel'&&inp.value&&inp.value.replace(/\D/g,'').length<7)msg='Please enter a valid phone number.';
+    f.classList.toggle('invalid',!!msg);err.textContent=msg;
+    if(msg&&ok){ok=false;inp.focus();}
+  });
+  if(!ok)return;
+  const d=Object.fromEntries(new FormData(form));
+  const text=`Quote request — Maxim Thermal Engineering website
+Name: ${d.name}${d.company?`\nCompany: ${d.company}`:''}
+Phone: ${d.phone}${d.email?`\nEmail: ${d.email}`:''}
+Solution: ${d.service}
+Requirement: ${d.message}`;
+  const url='https://wa.me/923312448064?text='+encodeURIComponent(text);
+  const w=window.open(url,'_blank','noopener');
+  const st=$('#formStatus');
+  st.innerHTML=w?'Thank you — WhatsApp has opened in a new tab with your enquiry ready to send.':`Your enquiry is ready. <a href="${url}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700">Open WhatsApp to send it</a> or call +92 331 2448064.`;
+  st.classList.add('show');
+});
+$$('input,select,textarea',form).forEach(i=>i.addEventListener('input',()=>{const f=i.closest('.field');if(f.classList.contains('invalid')){f.classList.remove('invalid');$('.err',f).textContent='';}}));
+
+/* ---------- Modals ---------- */
+$$('[data-modal]').forEach(b=>b.addEventListener('click',()=>{const d=document.getElementById(b.dataset.modal);d.showModal?d.showModal():d.setAttribute('open','')}));
+$$('dialog.modal').forEach(d=>{
+  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()});
+});
+$('#year').textContent=new Date().getFullYear();
+
+/* ---------- Motion (GSAP) — progressive enhancement ---------- */
+function initMotion(){
+  if(!window.gsap||reduced){root.classList.add('no-anim');calc();return;}
+  const hasST=!!window.ScrollTrigger;
+  if(hasST)gsap.registerPlugin(ScrollTrigger);
+  root.classList.add('gsap-ready');
+  calc();
+
+  // Hero entrance
+  const tl=gsap.timeline({defaults:{ease:'power3.out'}});
+  tl.fromTo('.hero .eyebrow',{opacity:0,x:-20},{opacity:1,x:0,duration:.6})
+    .fromTo('.hero h1 .line>span',{opacity:0,yPercent:105},{opacity:1,yPercent:0,duration:.8,stagger:.09},'-=.35')
+    .fromTo('.hero .lead',{opacity:0,y:18},{opacity:1,y:0,duration:.6},'-=.45')
+    .fromTo('.hero-ctas',{opacity:0,y:18},{opacity:1,y:0,duration:.55},'-=.4')
+    .fromTo('#heroStrip a',{opacity:0,y:24},{opacity:1,y:0,duration:.55,stagger:.08},'-=.5');
+
+  if(!hasST){$$('[data-reveal]').forEach(el=>el.style.opacity=1);return;}
+
+  // Video parallax (desktop only)
+  ScrollTrigger.matchMedia({
+    '(min-width:861px)':()=>{
+      gsap.to('#heroParallax',{yPercent:8,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+    }
+  });
+
+  // Section reveals
+  $$('[data-reveal]').forEach(el=>{
+    if(el.classList.contains('ind-card'))return;
+    gsap.fromTo(el,{opacity:0,y:36},{opacity:1,y:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 85%',once:true}});
+  });
+  gsap.fromTo('.ind-card',{opacity:0,y:40},{opacity:1,y:0,duration:.7,stagger:.08,ease:'power3.out',scrollTrigger:{trigger:'#indGrid',start:'top 85%',once:true}});
+  gsap.fromTo('#stage',{opacity:0,y:40},{opacity:1,y:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#stage',start:'top 88%',once:true}});
+
+  // Advantage: stagger + icon draw + accent movement
+  const adv=gsap.timeline({scrollTrigger:{trigger:'#why-maxim',start:'top 70%',once:true}});
+  adv.fromTo('[data-adv]',{opacity:0,y:30},{opacity:1,y:0,duration:.7,stagger:.12,ease:'power3.out'})
+     .fromTo('.adv-col .draw',{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:1.1,stagger:.12,ease:'power2.inOut'},0.1)
+     .fromTo('.adv-col .rule',{scaleX:0},{scaleX:1,duration:.6,stagger:.12,ease:'power3.out'},.3)
+     .fromTo('.adv-title .slash',{scaleY:0},{scaleY:1,duration:.7,ease:'power3.out'},0);
+  gsap.to('.advantage .bp-bg',{xPercent:-6,ease:'none',scrollTrigger:{trigger:'#why-maxim',start:'top bottom',end:'bottom top',scrub:true}});
+
+  // Results pop when the demo enters
+  gsap.fromTo('.result',{opacity:0,x:20},{opacity:1,x:0,duration:.6,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:'.results',start:'top 85%',once:true}});
+}
+
+// Wait for deferred libraries; fall back gracefully if CDN fails
+let tries=0;
+(function waitLibs(){
+  if(window.gsap&&(window.ScrollTrigger||tries>20)){initMotion();return;}
+  if(++tries>40){initMotion();return;}  // ~2s: gsap missing → static fallback
+  setTimeout(waitLibs,50);
+})();
+})();
+</script>
+</body>
+</html>
